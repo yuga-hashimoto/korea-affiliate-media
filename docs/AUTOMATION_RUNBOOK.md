@@ -114,16 +114,40 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 - 手動実行: `gh workflow run "Content Bot (AI drafting)" --ref main`
 - 生成物が無い日は「新しい下書きがないためコミットをスキップ」して正常終了する。
 
-## launchd が動かないときの確認（2026-12-01の実測）
+## launchd（外部ボリュームのまま動かす）
 
-`com.sougakuhikaku.dsh-content-writer` と `com.sougakuhikaku.social-auto` は登録済みだが、
-どちらも `last exit code = 78: EX_CONFIG` で起動に失敗していた。
+リポジトリは外部ボリューム `/Volumes/MOVESPEED` にある。指定時刻にボリュームが
+マウントされていないと、`WorkingDirectory` を持たないジョブは起動できず
+`EX_CONFIG(78)` で失敗する（2026-12-01に両ジョブで実測）。
 
-- 原因の見立て: リポジトリが外部ボリューム `/Volumes/MOVESPEED` にあり、
-  指定時刻にボリュームがマウントされていないと `WorkingDirectory` が無く起動できない。
-- 確認: `launchctl print gui/$(id -u)/com.sougakuhikaku.social-auto | grep -E 'runs =|last exit'`
-- 復旧: ボリュームをマウントした状態で `launchctl kickstart -p gui/$(id -u)/<label>`
-- 恒久対策の候補: (1) ジョブを内部ディスク上のラッパー経由にする (2) GitHub Actions へ移す（ボリューム非依存）
+そこで **launchd → 内蔵ディスク上のスタブ → リポジトリ** の3段構えにした。
+
+```
+launchd（plist は WorkingDirectory を持たない）
+  └─ $HOME/Library/Application Support/sougakuhikaku/run.sh   ← 内蔵ディスク。ボリュームを最大10分待つ
+       └─ $REPO/scripts/launchd-run.sh <job>                  ← 当日1回だけ実行（マーカーで二重実行を防ぐ）
+            ├─ social-auto     … 09:00 每天
+            └─ content-writer  … 月・木 10:00
+```
+
+- plist の `WatchPaths` に `/Volumes/MOVESPEED` を入れてあるので、**後からマウントしても追いかけて実行**される。
+- 当日すでに実行済みなら `var/logs/.launchd-<job>-YYYY-MM-DD.done` で止める。失敗時はマーカーを作らず次回再試行。
+- ログ: `~/Library/Logs/sougakuhikaku/<job>.log`（内蔵ディスク。ボリューム未マウントでも残る）
+
+### 導入・確認
+
+```bash
+bash scripts/install-launchd.sh --dry-run   # 書き込まれる内容の確認（変更なし）
+bash scripts/install-launchd.sh             # 導入（~/Library に書き込む）
+bash scripts/install-launchd.sh --uninstall # 撤去
+
+DRY_RUN=1 FORCE=1 bash scripts/launchd-run.sh social-auto   # 公開投稿なしの動作確認
+FORCE=1 bash scripts/launchd-run.sh social-auto             # 本番相当（Bufferへ予約する）
+```
+
+- `FORCE=1` は「今日は実行済み」を無視する。`DRY_RUN=1` は Buffer への書き込みをせず予約枠の確認だけ。
+- 状態確認: `launchctl print gui/$(id -u)/com.sougakuhikaku.social-auto | grep -E 'state|runs|last exit'`
+- 注意: X投稿の再開は本人承認のゲート。導入しても、承認するまで `DRY_RUN` で運用するか、ジョブを止めておく。
 - 注意: 外部AI（DSH `content-writer` プロファイル）は `ZAI_API_KEY` が必要。未設定だと exit 1 で止まる。
 
 ## 鮮度監査

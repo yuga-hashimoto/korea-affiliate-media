@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- 外部ボリュームが未マウントでも起動できるよう、実行は内蔵ディスク上のスタブに任せる。
+       WorkingDirectory は意図的に設定しない（未マウント時に EX_CONFIG(78) で落ちるため）。 -->
+  <key>Label</key>
+  <string>com.sougakuhikaku.dsh-content-writer</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__STUB__</string>
+    <string>content-writer</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__PATH__</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Hour</key>
+      <integer>10</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+      <key>Weekday</key>
+      <integer>1</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>10</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+      <key>Weekday</key>
+      <integer>4</integer>
+    </dict>
+  </array>
+  <!-- ボリュームが後からマウントされたときに追いかけて実行する（当日1回だけ） -->
+  <key>WatchPaths</key>
+  <array>
+    <string>__VOLUME__</string>
+    <string>/Volumes</string>
+  </array>
+  <key>ThrottleInterval</key>
+  <integer>120</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__LOG__</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG__</string>
+</dict>
+</plist>
