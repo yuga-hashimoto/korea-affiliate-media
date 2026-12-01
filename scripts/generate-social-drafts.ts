@@ -8,6 +8,7 @@ import { buildSocialDraft, isDuplicatePost } from "../src/lib/social/drafts";
 import { contentHash } from "../src/lib/ai/articles";
 import { readJsonFile, writeJsonAtomic } from "../src/lib/store";
 import type { Promotion } from "../src/lib/domain";
+import socialHooks from "../content/social-hooks.json";
 
 const QUEUE = "promotions/queue.json";
 const DAILY_LIMIT = Number(process.env.SOCIAL_DRAFTS_PER_DAY ?? "2");
@@ -28,7 +29,13 @@ async function main(): Promise<void> {
       // AI生成記事のSNS投稿は、人のレビュー完了（reviewedAt）まで保留する。
       if (!article.reviewedAt) continue;
     }
-    const draft = buildSocialDraft({ article, siteUrl: siteUrl() });
+    const copy = (socialHooks as Record<string, { hook?: string; body?: string }>)[article.slug];
+    const draft = buildSocialDraft({
+      article,
+      siteUrl: siteUrl(),
+      hook: copy?.hook,
+      body: copy?.body,
+    });
     if (!draft.ok) {
       console.log(`[skip] ${article.slug}: ${draft.issues.join(" / ")}`);
       continue;

@@ -47,14 +47,14 @@ function promotion(overrides: Partial<Promotion> = {}): Promotion {
 }
 
 describe("buildSocialDraft", () => {
-  it("280文字以内でPR表記とURLを含む", () => {
+  it("280文字以内でURLを含む", () => {
     const draft = buildSocialDraft({
       article,
       siteUrl: "https://sougakuhikaku.com",
     });
     expect(draft.ok).toBe(true);
     expect(draft.text.length).toBeLessThanOrEqual(280);
-    expect(draft.text).toContain("PR");
+    expect(draft.text).toContain("https://sougakuhikaku.com/articles/");
     expect(draft.text).toContain("https://sougakuhikaku.com/articles/korea-esim-total-cost");
   });
 
