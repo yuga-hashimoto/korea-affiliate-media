@@ -391,3 +391,32 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
   - サイトマップ送信: 204。最終読み込み 2026-11-17T20:06Z、エラー0・警告0、検出73ページ。
   - インデックス状況: 既存の `seoul-area-guide` は登録済み。新規の `korea-duty-free-howto` と `n-seoul-tower-tickets` は「検出済み・未登録」（公開直後の通常状態）。
 - 未実施: URL単位のインデックス登録リクエスト（管理画面から手動）。
+
+## 2026-12-01 — 運用点検と自動化の復旧（AIエージェント）
+
+点検で分かったこと:
+- 本番は200（73URL・sitemap正常）。デプロイは最新コミットまで反映済み。
+- GA4 直近30日: PV 99 / セッション85 / 日別ユーザー合計79（1日3人前後）。
+- Search Console 直近28日: 表示961 / クリック13 / CTR 1.35% / 平均掲載順位16.6。
+- ASP: 確定報酬0円。ただし最後の確認が 2026-11-10 で、以降3週間 成果CSV未取込（0円と未計測が未分離）。
+
+修正したこと:
+- [x] main のCI赤を解消: `tests/unit/social.test.ts` が「PR表記を外す」仕様変更に追従できていなかった。テストを更新（`339a76a`）。
+- [x] 未コミットだった Buffer 連携・記事別フック・自動運用スクリプト一式を検証してコミット（`890c720`）。lint / typecheck / unit 118件 成功。
+- [x] 11/11から滞留していた PR #1 をマージ（`916aac9`）。中身は `content/generated/articles.json` の review 下書き3件のみ。
+- [x] Content Bot を PR方式から main 直接コミットへ変更（`c2b5f32`）。手動実行 `46588276776` が成功し、`f0baedd` が自動で main に入ることを確認（＝空回りしていたループが閉じた）。
+- [x] Search Console の自動取得を実装: `src/lib/analytics/gsc.ts` / `scripts/gsc-report.ts` / 日次レポートに「検索」節（`pnpm analytics:gsc -- --days 28`）。実データで 961表示/13クリック を取得。
+- [x] ドキュメント更新: `docs/ANALYTICS.md`（GSC手順）、`docs/AUTOMATION_RUNBOOK.md`（Content Botの方式・launchd障害の確認手順）。
+
+検証（2026-12-01 15:20時点・ローカル）:
+- `pnpm lint` 成功 / `pnpm typecheck` 成功 / `pnpm test` 126件成功（+8）
+- 静的エクスポートビルド成功 / `pnpm e2e` 30件成功
+- `pnpm jobs:report` で日次レポートに GA4 と Search Console の両方が出ることを確認
+
+未解決・ブロッカー:
+- [ ] ASP成果CSVが 2026-11-10 以降未取込。実売上（確定/見込/却下）は運営者が各ASP管理画面から取得する必要がある。
+- [ ] launchd の2ジョブ（dsh-content-writer / social-auto）が `EX_CONFIG(78)` で起動失敗。外部ボリューム未マウント時に `WorkingDirectory` が無いことが原因と見られる。恒久対策は未実施（GitHub Actions への移設 or 内部ディスクのラッパー）。
+- [ ] X自動投稿は停止状態を維持（公開投稿は明示承認が必要なゲート）。Bufferへの予約は 2026-11-19 で停止したまま。
+- [ ] 本文900字未満の記事が20本（最短674字）。次は順位6〜10位の記事（Nソウルタワー/税関/OLIVE YOUNG/コンビニ/南大門/釜山1泊2日）のCTR改善と内部リンク整備。
+- [ ] URL単位のインデックス登録リクエスト（Search Console 画面から手動）。
+

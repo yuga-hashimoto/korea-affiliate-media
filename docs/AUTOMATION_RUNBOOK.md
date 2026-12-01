@@ -103,6 +103,29 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 - カテゴリ別タグ（`#ソウル` `#韓国ホテル` など）＋ `#韓国旅行`
 - PR表記は必須。Xの Paid Partnership 開示は Buffer API にフィールドが無く設定できないため、必要な場合は Buffer UI で確認する
 
+## コンテンツBot（GitHub Actions・毎日06:00 JST）
+
+`Content Bot (AI drafting)` が毎朝、記事とX投稿の下書きを生成し、`content/generated/` に
+`status: "review"` で保存して **main に直接コミット**する（2026-12-01変更）。
+
+- 以前は `create-pull-request` でPRを作っていたが、bot作成PRのCIが `action_required`（承認待ち）になり、
+  2026-11-11〜12-01 の下書きが1件も取り込まれなかった。直接コミットに変えて解消。
+- 自動公開はしない（`CONTENT_AUTO_PUBLISH_ENABLED=false`）。公開は人がレビューして `published` に変える。
+- 手動実行: `gh workflow run "Content Bot (AI drafting)" --ref main`
+- 生成物が無い日は「新しい下書きがないためコミットをスキップ」して正常終了する。
+
+## launchd が動かないときの確認（2026-12-01の実測）
+
+`com.sougakuhikaku.dsh-content-writer` と `com.sougakuhikaku.social-auto` は登録済みだが、
+どちらも `last exit code = 78: EX_CONFIG` で起動に失敗していた。
+
+- 原因の見立て: リポジトリが外部ボリューム `/Volumes/MOVESPEED` にあり、
+  指定時刻にボリュームがマウントされていないと `WorkingDirectory` が無く起動できない。
+- 確認: `launchctl print gui/$(id -u)/com.sougakuhikaku.social-auto | grep -E 'runs =|last exit'`
+- 復旧: ボリュームをマウントした状態で `launchctl kickstart -p gui/$(id -u)/<label>`
+- 恒久対策の候補: (1) ジョブを内部ディスク上のラッパー経由にする (2) GitHub Actions へ移す（ボリューム非依存）
+- 注意: 外部AI（DSH `content-writer` プロファイル）は `ZAI_API_KEY` が必要。未設定だと exit 1 で止まる。
+
 ## 鮮度監査
 ```bash
 pnpm jobs:audit   # var/reports/content-audit.json
