@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
   buildSummary,
+  findOpportunities,
   formatGscSummary,
   gscConfig,
   toQueryRow,
@@ -56,6 +57,24 @@ describe("toQueryRow / buildSummary", () => {
     expect(summary.clicks).toBe(13);
     expect(summary.impressions).toBe(961);
     expect(summary.topQueries[0]?.query).toBe("ソウル ホテル");
+  });
+});
+
+describe("findOpportunities", () => {
+  it("表示10回以上・クリック0だけを表示回数の降順で返す", () => {
+    const rows = [
+      { query: "a", clicks: 0, impressions: 12, ctr: 0, position: 9 },
+      { query: "b", clicks: 0, impressions: 3, ctr: 0, position: 9 },
+      { query: "c", clicks: 1, impressions: 50, ctr: 0.02, position: 5 },
+      { query: "d", clicks: 0, impressions: 40, ctr: 0, position: 12 },
+    ];
+    expect(findOpportunities(rows).map((row) => row.query)).toEqual(["d", "a"]);
+  });
+
+  it("しきい値を指定できる", () => {
+    const rows = [{ query: "a", clicks: 0, impressions: 5, ctr: 0, position: 9 }];
+    expect(findOpportunities(rows, 5)).toHaveLength(1);
+    expect(findOpportunities(rows, 6)).toHaveLength(0);
   });
 });
 

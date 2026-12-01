@@ -4,7 +4,12 @@
  */
 import { writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { formatGscSummary, gscConfig, loadGscForReport } from "../src/lib/analytics/gsc";
+import {
+  findOpportunities,
+  formatGscSummary,
+  gscConfig,
+  loadGscForReport,
+} from "../src/lib/analytics/gsc";
 
 function arg(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -49,6 +54,21 @@ async function main(): Promise<void> {
     return;
   }
   console.log(formatGscSummary(summary));
+
+  if (process.argv.includes("--opportunities")) {
+    const opportunities = findOpportunities(summary.topQueries);
+    console.log("");
+    console.log("## 改善候補（表示は出ているがクリック0のクエリ）");
+    if (opportunities.length === 0) {
+      console.log("> 該当なし（表示10回以上・クリック0のクエリはありません）。");
+    } else {
+      for (const row of opportunities) {
+        console.log(
+          `- ${row.query}: ${row.impressions}表示 / 平均${row.position.toFixed(1)}位`,
+        );
+      }
+    }
+  }
 }
 
 main().catch((error) => {

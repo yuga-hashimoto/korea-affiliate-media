@@ -23,6 +23,8 @@ export interface DailyReportInput {
    * `null` は取得できなかった。
    */
   search?: GscSummary | null;
+  /** ASP管理画面で最後に数値を確認した日時（未取込のときに古さを示す）。 */
+  aspCheckedAt?: string | null;
 }
 
 export function buildDailyReport(input: DailyReportInput): string {
@@ -90,7 +92,10 @@ export function buildDailyReport(input: DailyReportInput): string {
 
   lines.push("## 成果（ASP）");
   if (!input.conversions) {
-    lines.push("- 成果CSVが未取り込みです（見込・確定を推測しません）。");
+    const checked = input.aspCheckedAt
+      ? `（ASP管理画面の最終確認: ${formatJstDate(input.aspCheckedAt)}）`
+      : "";
+    lines.push(`- 成果CSVが未取り込みです${checked}。見込・確定を推測しません。`);
   } else {
     const { summary } = input.conversions;
     const entries = Object.entries(summary.byCurrency);

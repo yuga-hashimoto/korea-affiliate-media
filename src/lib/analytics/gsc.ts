@@ -166,7 +166,7 @@ export async function fetchGscSummary(
   };
 
   const totals = (await call([], 1))[0];
-  const queries = await call(["query"], options.rowLimit ?? 10);
+  const queries = await call(["query"], options.rowLimit ?? 100);
   return {
     range: { start: options.startDate, end: options.endDate },
     ...buildSummary(totals, queries),
@@ -201,6 +201,19 @@ export async function loadGscForReport(
   }
 }
 
+/**
+ * 「表示は出ているのにクリック0」のクエリを抽出する。
+ * 掲載順位だけでは見えない、タイトル・説明文の改善対象を見つけるためのもの。
+ */
+export function findOpportunities(
+  rows: readonly GscQueryRow[],
+  minImpressions = 10,
+): GscQueryRow[] {
+  return rows
+    .filter((row) => row.clicks === 0 && row.impressions >= minImpressions)
+    .sort((a, b) => b.impressions - a.impressions);
+}
+
 /** Markdown 用に整形する。 */
 export function formatGscSummary(summary: GscSummary): string {
   const lines: string[] = [];
@@ -217,7 +230,7 @@ export function formatGscSummary(summary: GscSummary): string {
   }
   lines.push("| クエリ | 表示 | クリック | 順位 |");
   lines.push("| --- | --- | --- | --- |");
-  for (const row of summary.topQueries) {
+  for (const row of summary.topQueries.slice(0, 10)) {
     lines.push(
       `| ${row.query.replace(/\|/g, "/")} | ${row.impressions} | ${row.clicks} | ${row.position.toFixed(1)} |`,
     );

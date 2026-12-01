@@ -8,6 +8,7 @@ import { articleList, evidenceList } from "../src/data/index";
 import { parseAspCsv, summarizeConversions } from "../src/lib/analytics/asp";
 import { loadTrafficForReport } from "../src/lib/analytics/ga4";
 import { loadGscForReport } from "../src/lib/analytics/gsc";
+import { parseAspReports } from "../src/lib/analytics/asp-reports";
 import { buildDailyReport } from "../src/lib/analytics/report";
 import { tokyoDayKey } from "../src/lib/dates";
 import { auditContent } from "../src/lib/content/audit";
@@ -38,6 +39,13 @@ async function main(): Promise<void> {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
 
+  // ASP管理画面の集計ファイル（任意）。最終確認日時だけを「未取込の古さ」表示に使う。
+  const aspReportsRaw = await readJsonFile<unknown>("asp/reports.json", null);
+  const aspCheckedAt =
+    aspReportsRaw === null
+      ? null
+      : (parseAspReports(aspReportsRaw).reports[0]?.checkedAt ?? null);
+
   const staleContent = auditContent(articleList, evidenceList, { now }).filter(
     (finding) => finding.severity !== "low",
   ).length;
@@ -59,6 +67,7 @@ async function main(): Promise<void> {
     pendingPromotions,
     traffic,
     search,
+    aspCheckedAt,
   });
 
   const dir = path.join(
