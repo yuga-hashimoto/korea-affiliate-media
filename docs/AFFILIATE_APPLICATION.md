@@ -1,6 +1,6 @@
 # アフィリエイト登録の準備と手順（韓国特化）
 
-最終更新: 2026-11-07
+最終更新: 2026-11-13
 
 ## 方針
 既存のASP（A8.net / もしも / バリューコマース / 楽天 / Amazon）は登録済み・利用可能。
@@ -8,11 +8,11 @@
 
 | 優先 | プログラム | 登録ページ（確認済み） | 用途 | 媒体の注意 |
 |---|---|---|---|---|
-| 1 | **Klook アフィリエイト** | https://affiliate.klook.com/ | 現地体験・空港送迎・ホテル・鉄道 | **登録・承認済み**（2026-11-07） |
-| 2 | **Trip.com Partners** | https://jp.trip.com/partners/index | ホテル・旅行商品 | **申請送信済み・審査中（1〜14営業日）** |
-| 3 | **Airalo Partners** | https://partners.airalo.com/ | eSIM | **Impact.comの登録フォームが送信できず保留** |
-| 4 | **OLIVE YOUNG Global** | https://global.oliveyoung.com/influencer/main | 韓国コスメ | **会員登録（電話・住所）が必要（保留）** |
-| 5 | **YesStyle** | https://www.yesstyle.com/en/influencers.html | コスメ・ファッション | **SNS限定の可能性（Web不可のため保留）** |
+| 1 | **Klook アフィリエイト** | https://affiliate.klook.com/ | 現地体験・空港送迎・ホテル・鉄道 | **登録・承認済み**（2026-11-07）。成果リンク本番稼働 |
+| 2 | **Trip.com Partners** | https://jp.trip.com/partners/index | ホテル・旅行商品 | 申請送信済み（2026-11-07）。2026-11-13時点でダッシュボード／リンクツールにアクセス可・「審査中」表示なし（**承認の明示文言は未確認**）。プロフィール充足50% |
+| 3 | **Airalo Partners** | https://partners.airalo.com/ | eSIM | **Impact.comで申請送信済み・審査中**（2026-11-07）。進捗確認は未完了 |
+| 4 | **OLIVE YOUNG Global** | https://global.oliveyoung.com/influencer/main | 韓国コスメ | **申請・成果リンク発行済み**（2026-11-08）。公式FAQでブログ等での利用可を確認しWeb CTAに反映 |
+| 5 | **YesStyle** | https://www.yesstyle.com/en/influencers.html | コスメ・ファッション | **申請完了を確認できず保留**（Submit後に画面遷移せず、2026-11-08） |
 
 > Klookの「Klook Kreator」はSNS向けの別制度です。Webサイトは `affiliate.klook.com` のアフィリエイトプログラムを使います。
 > YesStyleのInfluencer Programは対象チャネルがInstagram/YouTube/TikTok/X/Pinterestと表示されています。**Webサイトでの提携可否を必ず確認**し、不可の場合はA8.net等でWeb向け案件を探してください。

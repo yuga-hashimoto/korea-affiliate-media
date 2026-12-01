@@ -47,6 +47,62 @@ pnpm social:publish                    # Webhook設定 + SOCIAL_PUBLISH_ENABLED=
 - 同一内容は `contentHash` で二重送信を防止する。
 - Paid Partnership開示を保証できない間は、PR投稿は**手動投稿**に回す。
 
+### Buffer 公式API（下書き作成のみ）
+
+`scripts/buffer-draft.ts` が Buffer の GraphQL API（`https://api.buffer.com`）で**下書き**を作る。
+予約・即時投稿は実装していない（公開は人間が Buffer 上で行う）。
+
+```bash
+pnpm social:buffer-draft                  # approved のみ
+pnpm social:buffer-draft --include-review # needs_review も下書き化（Buffer上で確認して公開）
+```
+
+- 必要env（`.env.local`、Git管理外）: `BUFFER_ACCESS_TOKEN` / `BUFFER_ORGANIZATION_ID` / `BUFFER_X_CHANNEL_ID`
+- 接続先: アカウント `soccer_620` / org `69610e0dcef02c18dd40cea0` / X `bts_95_y`（channel `6af703b962b70b94b019f763`）
+- 事前チェック（`src/lib/social/buffer.ts`）: 280文字・PR表記・**localhost等の非公開URLを拒否**
+- 同一本文の下書きがあれば作成しない。作成した post id は queue の `externalPostId` に記録する
+- 注意: ここまでが「下書き作成」
+
+### 予約投稿（1日1本・JST 20:00）
+
+```bash
+pnpm social:schedule                          # 未予約の1件を、空いている翌日以降の枠に予約
+pnpm social:schedule --dry-run                # 枠の確認だけ
+SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
+```
+
+- 既存の予約枠（Buffer上の `dueAt`）と重ならない日を自動で選ぶ
+- 記事URLは `NEXT_PUBLIC_SITE_URL` を使う（未設定だと localhost になる）
+
+### 毎日の自動運用（launchd）
+
+`com.sougakuhikaku.social-auto` が毎日 09:00 JST に `scripts/social-auto.sh` を実行する。
+
+1. `pnpm jobs:social-draft` … 新しい公開記事があればX下書きを作る（`SOCIAL_DRAFTS_PER_DAY`、既定2）
+2. `pnpm social:schedule` … 未予約の下書きを1本だけ空き枠に予約（`SOCIAL_SCHEDULE_PER_RUN`、既定1）
+
+- ログ: `var/logs/social-auto-YYYY-MM-DD.log`
+- 手動実行: `bash scripts/social-auto.sh`
+- 停止: `launchctl unload ~/Library/LaunchAgents/com.sougakuhikaku.social-auto.plist`
+- 記事は公開後 `publishedArticles` に載った時点で下書き対象になる（未公開記事は投稿されない）
+
+### 投稿文の方針
+
+- 構成: フック → 本文 → URL → ハッシュタグ（**ツイート本文にPR表記は付けない**）
+- 開示は記事側で行う（記事ページの `DisclosureNote` と `/disclosure`）。2026-11-15 の本人判断による
+- 書き出しの作り方（Claude との相談で整理した考え方）
+  1. 読者の迷いを1つに絞る（記事の要約ではなく「どこで手が止まるか」から書く）
+  2. 常識を1つ裏返す（「写真で選ぶ」「全部回る」を否定し、記事で裏づけられる範囲に留める）
+  3. 判断の順番を提示する（何を選ぶかより、何から決めるか）
+  4. 読んだ後に何を決められるかを1行で想像させる
+  5. 記事固有の具体物（地名・条件）を1つ入れる。差し替えても通じる文は弱い
+- 型が固定化すると同じ投稿に見えるので、数投稿ごとに切り口を入れ替える
+- 記事ごとの文面は `content/social-hooks.json` に手書きする（無い記事はテンプレートにフォールバック）
+- 構成の詳細: 数値・体験談は足さない
+- 280文字に収める。数値・体験談・順位は足さない（記事のタイトル・要約・URLだけを使う）
+- カテゴリ別タグ（`#ソウル` `#韓国ホテル` など）＋ `#韓国旅行`
+- PR表記は必須。Xの Paid Partnership 開示は Buffer API にフィールドが無く設定できないため、必要な場合は Buffer UI で確認する
+
 ## 鮮度監査
 ```bash
 pnpm jobs:audit   # var/reports/content-audit.json
