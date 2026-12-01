@@ -126,7 +126,7 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 launchd（plist は WorkingDirectory を持たない）
   └─ $HOME/Library/Application Support/sougakuhikaku/run.sh   ← 内蔵ディスク。ボリュームを最大10分待つ
        └─ $REPO/scripts/launchd-run.sh <job>                  ← 当日1回だけ実行（マーカーで二重実行を防ぐ）
-            ├─ social-auto     … 09:00 每天
+            ├─ social-auto     … 09:00 毎日
             └─ content-writer  … 月・木 10:00
 ```
 

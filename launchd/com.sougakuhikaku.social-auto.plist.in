@@ -16,6 +16,10 @@
   <dict>
     <key>PATH</key>
     <string>__PATH__</string>
+    <!-- X投稿の再開は本人承認のゲート。承認までは DRY_RUN=1（Bufferへ書き込まない）。
+         承認後はこの行を削除するか 0 にする。 -->
+    <key>DRY_RUN</key>
+    <string>1</string>
   </dict>
   <key>StartCalendarInterval</key>
   <dict>
