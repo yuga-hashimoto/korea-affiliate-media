@@ -406,6 +406,8 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - [x] 11/11から滞留していた PR #1 をマージ（`916aac9`）。中身は `content/generated/articles.json` の review 下書き3件のみ。
 - [x] Content Bot を PR方式から main 直接コミットへ変更（`c2b5f32`）。手動実行 `46588276776` が成功し、`f0baedd` が自動で main に入ることを確認（＝空回りしていたループが閉じた）。
 - [x] Search Console の自動取得を実装: `src/lib/analytics/gsc.ts` / `scripts/gsc-report.ts` / 日次レポートに「検索」節（`pnpm analytics:gsc -- --days 28`）。実データで 961表示/13クリック を取得。
+- [x] `--opportunities`（表示あり・クリック0のクエリ抽出）を追加。実測の候補は「ソウルと明洞の違い」16表示/8.3位、「明洞とソウルの違い」16表示/9.3位（どちらも0クリック）。`docs/CONTENT_REVIEW_QUEUE.md` に具体的な対応案を記録。
+- [x] 日次レポートのASP節に「ASP管理画面の最終確認日」を表示（未取込の古さを可視化。現在 2026-11-10）。
 - [x] ドキュメント更新: `docs/ANALYTICS.md`（GSC手順）、`docs/AUTOMATION_RUNBOOK.md`（Content Botの方式・launchd障害の確認手順）。
 
 検証（2026-12-01 15:20時点・ローカル）:
