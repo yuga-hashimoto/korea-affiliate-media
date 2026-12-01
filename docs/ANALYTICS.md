@@ -46,6 +46,28 @@ pnpm jobs:weekly-report                   # 週次レポート（GA4の直近7�
 - GA4が未設定のときはレポートにアクセス欄自体が出ない。取得に失敗したときは「取得できませんでした（数値は推測しません）」と表示する。
 - 数値はGA4 Data APIの値をそのまま出す。取得できない場合は「まだデータがありません」等を表示し、0や確定値として扱わない。
 
+## 2.5 Search Console（検索パフォーマンス）の自動取得
+
+GA4と同じサービスアカウントで、Search Console の検索パフォーマンスも取得できる（読み取り専用）。
+
+| 項目 | 値 |
+|---|---|
+| プロパティ | URLプレフィックス `https://sougakuhikaku.com/`（siteOwner で検証済み） |
+| スコープ | `https://www.googleapis.com/auth/webmasters.readonly` |
+| 鍵 | GA4と同じ `var/secrets/ga4-reader.json`（`GOOGLE_APPLICATION_CREDENTIALS`） |
+| サイトURLの上書き | `GSC_SITE_URL`（既定は上記） |
+
+```bash
+pnpm analytics:gsc -- --days 28        # 表示回数・クリック・CTR・平均順位＋上位クエリ
+pnpm analytics:gsc -- --days 28 --json # JSONで出力
+pnpm analytics:gsc -- --days 28 --save # var/reports/gsc-performance.{json,md} に保存
+```
+
+- 日次レポート（`pnpm jobs:report`）にも「検索（Search Console）」節が出る（直近28日）。これが公開初期の主要KPI（表示回数・平均掲載順位）。
+- GSCの日付は太平洋時間基準。`--days` はJSTの当日を含むN日で、開始日を計算して送る。
+- 資格情報が無ければセクションごと出さない（未設定）。取得失敗は「取得できませんでした（数値は推測しません）」。
+- テスト: `tests/unit/gsc.test.ts`。
+
 ## 3. 数値の読み方（誤読しやすい点）
 
 - **日別ユーザー（activeUsers）は各日のユニーク**。日別の合計は期間のユニークユーザー数と一致しない（出力にも注記している）。

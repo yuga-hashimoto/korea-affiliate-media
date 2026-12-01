@@ -26,6 +26,7 @@
     "jobs:weekly-report": "node --env-file-if-exists=.env.local --import tsx scripts/weekly-report.ts",
     "jobs:audit": "tsx scripts/audit-content.ts",
     "analytics:ga4-pages": "node --env-file-if-exists=.env.local --import tsx scripts/ga4-pages.ts",
+    "analytics:gsc": "node --env-file-if-exists=.env.local --import tsx scripts/gsc-report.ts",
     "dashboard": "tsx scripts/dashboard.ts",
     "jobs:quality": "tsx scripts/content-quality.ts",
     "analytics:traffic": "node --env-file-if-exists=.env.local --import tsx scripts/ga4-traffic.ts"

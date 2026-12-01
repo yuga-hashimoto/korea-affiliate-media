@@ -1,5 +1,6 @@
 import type { AspRow, ConversionSummary } from "./asp";
 import type { Ga4DailyRow } from "./ga4";
+import type { GscSummary } from "./gsc";
 import { formatJstDate } from "@/lib/dates";
 
 export interface ReportTraffic {
@@ -17,6 +18,11 @@ export interface DailyReportInput {
    * `null` は取得できなかった（数値を推測しない旨を出す）。
    */
   traffic?: ReportTraffic | null;
+  /**
+   * Search Console の検索パフォーマンス。`undefined` は未接続（セクションを出さない）、
+   * `null` は取得できなかった。
+   */
+  search?: GscSummary | null;
 }
 
 export function buildDailyReport(input: DailyReportInput): string {
@@ -56,6 +62,28 @@ export function buildDailyReport(input: DailyReportInput): string {
       lines.push(
         "- 日別ユーザーは各日のユニーク。複数日来訪者は重複して数えるため、期間のユニークユーザー数とは一致しません。",
       );
+    }
+    lines.push("");
+  }
+
+  if (input.search !== undefined) {
+    lines.push("## 検索（Search Console）");
+    if (input.search === null) {
+      lines.push("- Search Console を取得できませんでした（数値は推測しません）。");
+    } else if (input.search.impressions === 0) {
+      lines.push("- 検索の表示回数がまだありません（インデックス直後は数日かかります）。");
+    } else {
+      lines.push(
+        `- 期間 ${input.search.range.start} 〜 ${input.search.range.end}: 表示 ${input.search.impressions} / クリック ${input.search.clicks} / CTR ${(input.search.ctr * 100).toFixed(2)}% / 平均順位 ${input.search.position.toFixed(1)}`,
+      );
+      const top = input.search.topQueries.slice(0, 3);
+      if (top.length > 0) {
+        lines.push(
+          `- 上位クエリ: ${top
+            .map((row) => `${row.query}（${row.impressions}表示 / ${row.position.toFixed(1)}位）`)
+            .join(" ・ ")}`,
+        );
+      }
     }
     lines.push("");
   }

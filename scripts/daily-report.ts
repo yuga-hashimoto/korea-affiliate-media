@@ -7,6 +7,7 @@ import { readJsonFile } from "../src/lib/store";
 import { articleList, evidenceList } from "../src/data/index";
 import { parseAspCsv, summarizeConversions } from "../src/lib/analytics/asp";
 import { loadTrafficForReport } from "../src/lib/analytics/ga4";
+import { loadGscForReport } from "../src/lib/analytics/gsc";
 import { buildDailyReport } from "../src/lib/analytics/report";
 import { tokyoDayKey } from "../src/lib/dates";
 import { auditContent } from "../src/lib/content/audit";
@@ -48,6 +49,8 @@ async function main(): Promise<void> {
 
   // 直近3日（当日を含む）のアクセス。GA4未設定なら undefined、失敗なら null。
   const traffic = await loadTrafficForReport(3);
+  // 直近28日の検索パフォーマンス（Search Console）。未設定なら undefined。
+  const search = await loadGscForReport(28);
 
   const report = buildDailyReport({
     date: day,
@@ -55,6 +58,7 @@ async function main(): Promise<void> {
     staleContent,
     pendingPromotions,
     traffic,
+    search,
   });
 
   const dir = path.join(
