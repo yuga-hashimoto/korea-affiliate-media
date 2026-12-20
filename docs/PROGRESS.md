@@ -457,3 +457,15 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 検証（2026-12-20・ローカル）:
 - `pnpm lint` 成功 / `pnpm typecheck` 成功 / `pnpm test` 129件成功 / `pnpm build` 成功 / `pnpm e2e` 30件成功。
 - launchd への導入と、DSH による本日分の記事生成はこの直後に実施する。
+
+## 2026-12-20 — DSH Content Writer による本日分の記事生成（AIエージェント）
+
+- 先頭 queued の `busan-food-2026` は公開記事 `busan-food-guide` と主題重複のためスキップし、
+  `jeju-rainy-day-2026`（済州島の雨の日の過ごし方）を1本生成。`review` 状態で
+  `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 証跡を追加: `ev-kma-weathernuri`（気象庁날씨누리、済州の地域天気・海上予報・気象特報）、
+  `ev-visitjeju-jp`（済州観光公社公式、日本語版）。既存 `ev-visitkorea-dongmun` を再利用。
+  フェリー運航は個別記載せず船会社の公式確認を促す記述にした。
+- `content/topics.json` の `jeju-rainy-day-2026` を used に更新。実行ログは
+  `var/logs/content-writer-2026-12-20.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
