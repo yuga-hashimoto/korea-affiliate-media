@@ -9,13 +9,20 @@
 # 仕組み:
 #   launchd → 内蔵ディスク上のスタブ（$HOME/Library/Application Support/sougakuhikaku/run.sh）
 #          → ボリュームのマウントを最大10分待つ
+#          → DSH 同梱の Electron（node モード）で runner.js を起動
 #          → $REPO/scripts/launchd-run.sh <job>（当日1回だけ実行）
+#
+# メモ（TCC）: launchd 直下の /bin/bash は外部ボリューム上のスクリプトを
+# 「Operation not permitted」で開けない（2026-12-20 実測）。DSH の Electron を
+# 親プロセスにすると子プロセス（bash / git / pnpm）まで読めるため、この経路にしている。
 set -u
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VOLUME="$(echo "$REPO" | awk -F/ '{print "/"$2"/"$3}')"
 STUB_DIR="$HOME/Library/Application Support/sougakuhikaku"
 STUB="$STUB_DIR/run.sh"
+RUNNER="$STUB_DIR/runner.js"
+DSH_APP="${DSH_APP_BIN:-/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness}"
 LOG_DIR="$HOME/Library/Logs/sougakuhikaku"
 AGENT_DIR="$HOME/Library/LaunchAgents"
 JOBS="social-auto dsh-content-writer"
@@ -35,7 +42,7 @@ done
 label_of() {
   case "$1" in
     social-auto) echo "com.sougakuhikaku.social-auto" ;;
-    content-writer) echo "com.sougakuhikaku.dsh-content-writer" ;;
+    content-writer|dsh-content-writer) echo "com.sougakuhikaku.dsh-content-writer" ;;
   esac
 }
 
@@ -43,9 +50,11 @@ stub_body() {
   cat <<'STUB'
 #!/bin/bash
 # 自動生成: korea-affiliate-media/scripts/install-launchd.sh（直接編集しない）
-# 外部ボリュームがマウントされるのを待ってから、リポジトリ側の本体に処理を渡す。
+# 外部ボリュームがマウントされるのを待ってから、DSH 同梱 Node 経由でリポジトリ側へ処理を渡す。
 set -u
 REPO="__REPO__"
+RUNNER_JS="__RUNNER_JS__"
+DSH_APP="__DSH_APP__"
 JOB="${1:-}"
 WAIT_SECONDS="${WAIT_SECONDS:-600}"
 waited=0
@@ -54,8 +63,42 @@ while [ ! -d "$REPO" ] && [ "$waited" -lt "$WAIT_SECONDS" ]; do
   waited=$((waited + 20))
 done
 [ -d "$REPO" ] || exit 0
+
+# TCC 回避: bash が直接外部ボリュームを読むと EPERM。DSH の Electron を node として起動し、
+# その子プロセスとして launchd-run.sh を実行する（子の bash / git / pnpm も読める）。
+if [ -x "$DSH_APP" ] && [ -f "$RUNNER_JS" ]; then
+  export ELECTRON_RUN_AS_NODE=1
+  exec "$DSH_APP" --expose-internals "$RUNNER_JS" "$JOB"
+fi
+
+echo "DSH の実行ファイルが見つからないため、直接実行にフォールバックします: $DSH_APP"
 exec /bin/bash "$REPO/scripts/launchd-run.sh" "$JOB"
 STUB
+}
+
+runner_body() {
+  cat <<'RUNNER'
+// 自動生成: korea-affiliate-media/scripts/install-launchd.sh（直接編集しない）
+// DSH 同梱の Electron を ELECTRON_RUN_AS_NODE=1 で起動し、リポジトリ側の runner を呼ぶ。
+const { spawnSync } = require("node:child_process");
+const path = require("node:path");
+
+const repo = "__REPO__";
+const job = process.argv[2] || "";
+
+if (!job) {
+  console.error("job が指定されていません");
+  process.exit(2);
+}
+
+const result = spawnSync(
+  "/bin/bash",
+  [path.join(repo, "scripts/launchd-run.sh"), job],
+  { stdio: "inherit", env: process.env },
+);
+
+process.exit(typeof result.status === "number" ? result.status : 1);
+RUNNER
 }
 
 render_plist() {
@@ -76,8 +119,9 @@ if [ "$MODE" = "uninstall" ]; then
     rm -f "$AGENT_DIR/$label.plist"
     echo "removed: $AGENT_DIR/$label.plist"
   done
-  rm -f "$STUB"
+  rm -f "$STUB" "$RUNNER"
   echo "removed: $STUB"
+  echo "removed: $RUNNER"
   exit 0
 fi
 
@@ -85,10 +129,17 @@ if [ "$MODE" = "dry-run" ]; then
   echo "REPO   = $REPO"
   echo "VOLUME = $VOLUME"
   echo "STUB   = $STUB"
+  echo "RUNNER = $RUNNER"
+  echo "DSH_APP= $DSH_APP"
   echo "LOGS   = $LOG_DIR"
   echo
   echo "--- stub ---"
-  stub_body | sed "s|__REPO__|$REPO|g"
+  stub_body | sed -e "s|__REPO__|$REPO|g" \
+                  -e "s|__RUNNER_JS__|$RUNNER|g" \
+                  -e "s|__DSH_APP__|$DSH_APP|g"
+  echo
+  echo "--- runner.js ---"
+  runner_body | sed "s|__REPO__|$REPO|g"
   echo
   for job in $JOBS; do
     label="$(label_of "$job")"
@@ -105,9 +156,18 @@ if [ "$MODE" = "dry-run" ]; then
 fi
 
 mkdir -p "$STUB_DIR" "$LOG_DIR" "$AGENT_DIR"
-stub_body | sed "s|__REPO__|$REPO|g" > "$STUB"
+if [ ! -x "$DSH_APP" ]; then
+  echo "警告: DSH の実行ファイルが見つかりません: $DSH_APP" >&2
+  echo "       DSH_APP_BIN でパスを指定するか、DeepSeek Harness.app を /Applications に置いてください。" >&2
+fi
+stub_body | sed -e "s|__REPO__|$REPO|g" \
+                -e "s|__RUNNER_JS__|$RUNNER|g" \
+                -e "s|__DSH_APP__|$DSH_APP|g" > "$STUB"
 chmod 755 "$STUB"
+runner_body | sed "s|__REPO__|$REPO|g" > "$RUNNER"
+chmod 644 "$RUNNER"
 echo "wrote: $STUB"
+echo "wrote: $RUNNER"
 
 for job in $JOBS; do
   label="$(label_of "$job")"

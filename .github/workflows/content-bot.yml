@@ -1,30 +1,26 @@
-name: Content Bot (AI drafting)
+name: Content Bot (social & report)
 
-# 記事・X投稿の下書きを自動生成するパイプライン。
-# OPENROUTER_API_KEY が未設定の場合はモックで実行し、公開は行わない。
+# X投稿の下書き・鮮度監査・日次レポートを回すパイプライン。
 #
-# 生成物は content/generated/ のみ・status は review。自動公開（published化）はしない。
-# 2026-12-01: PR経由だと bot 作成PRのCIが承認待ち（action_required）になり
-# 下書きが20日分マージされず空回りしたため、main へ直接コミットする方式に変更。
+# 2026-12-20: 記事の下書き生成（pnpm jobs:article-draft）はこのワークフローから外した。
+# 記事は DSH Content Writer が毎日1本、review 状態で作る（ローカル launchd）。
+# 旧ステップは OPENROUTER_API_KEY 未設定時にモック記事を生成して main にコミットしていたため、
+# 実際の記事ではない下書きが増えていた。
+# 自動公開（published化）は行わない。記事下書きはこのワークフローではコミットしない。
 on:
   schedule:
     - cron: "0 21 * * *" # 06:00 JST
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "generate | social | report"
-        required: false
-        default: generate
 
 concurrency:
   group: content-bot
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  draft:
+  ops:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -35,16 +31,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-
-      - name: Generate AI drafts
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-          CONTENT_AUTO_PUBLISH_ENABLED: "false"
-          SOCIAL_PUBLISH_ENABLED: "false"
-          INGESTION_ENABLED: "false"
-          NEXT_PUBLIC_SITE_URL: https://sougakuhikaku.com
-        run: pnpm jobs:article-draft
 
       - name: Generate social drafts
         env:
@@ -59,24 +45,3 @@ jobs:
 
       - name: Daily report
         run: pnpm jobs:report
-
-      - name: Detect generated changes
-        id: changes
-        run: |
-          if [ -n "$(git status --porcelain -- content/generated)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::新しい下書きがないためコミットをスキップします（トピックを使い切った場合は正常）。"
-          fi
-
-      # 下書きは status: review のまま置く。公開は人がレビューしてから別コミットで行う。
-      - name: Commit generated drafts to main
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/generated
-          git commit -m "chore(content): 自動生成した下書き（review状態・自動公開なし）"
-          git pull --rebase origin main
-          git push origin HEAD:main

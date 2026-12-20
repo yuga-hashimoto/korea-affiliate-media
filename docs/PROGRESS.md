@@ -422,3 +422,38 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - [ ] 本文900字未満の記事が20本（最短674字）。次は順位6〜10位の記事（Nソウルタワー/税関/OLIVE YOUNG/コンビニ/南大門/釜山1泊2日）のCTR改善と内部リンク整備。
 - [ ] URL単位のインデックス登録リクエスト（Search Console 画面から手動）。
 
+## 2026-12-20 — 日次記事執筆を DSH へ移行（毎日 10:00 JST）
+
+点検で分かったこと:
+- GitHub Actions の `Content Bot (AI drafting)` は毎日成功していたが、`OPENROUTER_API_KEY` が
+  未設定のため `provider: "mock"` の下書きを生成していた。モックは約500字の汎用テンプレートで、
+  11本が main にマージされていた。
+- `content/topics.json` を使い切った 2026-12-04 以降、日次ジョブは成功したまま記事を1本も
+  増やしていなかった。
+- ローカルの DSH Content Writer は週2回（月・木）設定で、最後の執筆は 2026-11-11。
+  launchd ジョブは外部ボリュームのスクリプトを bash が開く段階で TCC に
+  `Operation not permitted` で拒否され、起動していなかった。
+- `scripts/install-launchd.sh` はジョブ名（`content-writer` / `dsh-content-writer`）の対応が
+  取れておらず、DSH 側の plist を更新できなかった。
+
+修正:
+- [x] launchd の DSH ジョブを毎日 10:00 JST に変更（plist・`scripts/launchd-run.sh`）。
+- [x] TCC 対策: 内蔵ディスクの stub が DSH 同梱 Electron を `ELECTRON_RUN_AS_NODE=1` で起動し、
+  `runner.js` 経由でリポジトリの `launchd-run.sh` を実行する。子の bash / git / pnpm も
+  外部ボリュームを読めることを launchd から実測した。
+- [x] `install-launchd.sh` のラベル不整合を修正し、`runner.js` を生成。`DSH_APP_BIN` で
+  DeepSeek Harness.app の場所を上書き可能にした。
+- [x] `dsh-content-writer.sh` が DSH の終了コードを返すように修正（失敗時に当日の再実行マーカーを作らない）。
+- [x] `scripts/content-writer-prompt.md` を日次用に更新。トピック選定・キュー補充・重複回避・
+  一次情報の確認・`review` 固定・push 時の rebase を明記。
+- [x] モック下書き11本を削除し、同じトピックを queued に戻した。`provider: "mock"` を
+  コミットに含めない unit test を追加（`tests/unit/generated-records.test.ts`）。
+- [x] 記事トピックを14件追加（合計26件、queued 25件）。`content/user-requests.md` の例を
+  HTML コメント化して、エージェントが実リクエストと誤認しないようにした。
+- [x] GitHub Actions の記事生成ステップを削除し、`Content Bot (social & report)` に改名。
+  ワークフローは X下書き・鮮度監査・日次レポートのみ。
+- [x] ドキュメント: `docs/AUTOMATION_RUNBOOK.md`、`README.md`、ADR-0006、ADR-0003 の状態を更新。
+
+検証（2026-12-20・ローカル）:
+- `pnpm lint` 成功 / `pnpm typecheck` 成功 / `pnpm test` 129件成功 / `pnpm build` 成功 / `pnpm e2e` 30件成功。
+- launchd への導入と、DSH による本日分の記事生成はこの直後に実施する。

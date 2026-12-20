@@ -1,6 +1,6 @@
 #!/bin/bash
-# sougakuhikaku.com 週次記事ライティング（DSH headless / zai glm-5.3-flash）
-# launchd: com.sougakuhikaku.dsh-content-writer から週2回（月・木 10:00 JST）起動
+# sougakuhikaku.com 日次記事ライティング（DSH headless / zai glm-5.3-flash）
+# launchd: com.sougakuhikaku.dsh-content-writer から毎日 10:00 JST に起動
 set -u
 
 REPO="/Volumes/MOVESPEED/Documents/GitHub/korea-affiliate-media"
@@ -37,4 +37,7 @@ fi
 } >> "$RUN_LOG" 2>&1
 
 # ログが肥大しないよう30日より古い実行ログを削除
-find "$LOG_DIR" -name "dsh-content-writer-*.log" -mtime +30 -delete
+find "$LOG_DIR" -name "dsh-content-writer-*.log" -mtime +30 -delete || true
+
+# 失敗を成功扱いにしない（launchd-run.sh が当日の再実行可否を判定する）
+exit "${code:-1}"

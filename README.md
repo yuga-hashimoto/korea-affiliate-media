@@ -26,7 +26,7 @@
 - **ページ**: トップ、旅行ガイド、ソウル、釜山、済州島、グルメ、カフェ、買い物、韓国コスメ、韓国ファッション、交通、宿泊、旅の準備、記事一覧・記事詳細、編集方針、広告表記、運営者、プライバシー、問い合わせ。
 - **記事**: 公開33本（ソウル7、宿泊1、釜山4、済州2、交通3、カフェ6、グルメ2、コスメ2、ファッション1、買い物1、旅の準備4）。AIによる追加下書きは `review` 状態で保持。
 - **SEO**: ページ別metadata、canonical、OGP（1200×630）、sitemap.xml、robots.txt、JSON-LD（WebSite/Organization/Article/FAQPage/BreadcrumbList）。Previewはnoindex。
-- **自動化**: AI記事下書き（品質ゲート付き）、鮮度監査、X投稿下書き、人手承認、署名付きWebhook配信（既定OFF）、日次/週次レポート、停止スイッチ。
+- **自動化**: DSH による毎日の記事下書き（review）、鮮度監査、X投稿下書き、人手承認、署名付きWebhook配信（既定OFF）、日次/週次レポート、停止スイッチ。
 - **配信**: Cloudflare Pages（静的書き出し）。管理画面は静的配信に含めず、レビューはCLIで行います。
 - **旧URL**: `/korea/travel/esim` → 通信ガイド記事、`/korea/travel/airport-transport` → 空港アクセス記事、`/methodology` → 編集方針へ308転送。
 
@@ -75,7 +75,7 @@ pnpm e2e                              # desktop + mobile 375px + axe
 ## 自動化（AI記事・X投稿）
 
 ```bash
-pnpm jobs:article-draft      # トピックから下書き生成（キーなしはモック / review止まり）
+pnpm jobs:article-draft      # 旧: ローカル検証用のみ。日次運用は DSH Content Writer（モックはコミットしない）
 pnpm jobs:social-draft       # 記事からX下書きを生成（needs_review）
 pnpm social:approve --id ... --actor ...   # 人手承認
 pnpm social:publish          # SOCIAL_PUBLISH_ENABLED=true + Webhook設定時のみ送信
@@ -89,7 +89,8 @@ pnpm analytics:ga4-pages -- --days 7  # GA4のページ別 表示回数
 
 - 生成物の公開は既定で停止しています（`CONTENT_AUTO_PUBLISH_ENABLED=false` / `SOCIAL_PUBLISH_ENABLED=false`）。
 - 品質ゲート: Zodスキーマ、禁止表現、根拠のない数値、出典ID、広告開示。詳細は [AUTOMATION_RUNBOOK](docs/AUTOMATION_RUNBOOK.md)。
-- CI: `.github/workflows/content-bot.yml` が毎日06:00 JSTに実行し、PRでレビューします。
+- 記事の下書き: DSH Content Writer が毎日 10:00 JST に1本を `review` で作成（ローカル launchd。`scripts/install-launchd.sh` で導入）。
+- CI: `.github/workflows/content-bot.yml` は毎日06:00 JSTに X下書き・鮮度監査・日次レポートを実行します（記事のモック生成は停止）。
 
 ## デプロイ（Cloudflare Pages）
 
@@ -119,6 +120,7 @@ npx wrangler pages deploy out --project-name=sougakuhikaku --branch=preview
 | [ADR-0003](docs/adr/0003-content-automation.md) | AI生成・X投稿の自動化と承認ゲート |
 | [ADR-0004](docs/adr/0004-pivot-to-korea-travel-media.md) | 比較エンジン廃止と旅行メディアへの転換 |
 | [ADR-0005](docs/adr/0005-cloudflare-pages-deployment.md) | Cloudflare Pagesへの静的配信とドメイン再利用 |
+| [ADR-0006](docs/adr/0006-daily-dsh-content-writer.md) | 日次記事執筆をDSH Content Writerへ移行 |
 | [06_DOMAIN_MIGRATION](docs/06_DOMAIN_MIGRATION.md) | 既存サイトの保全、DNS/公開、復旧 |
 | [07_RELEASE_OPERATIONS](docs/07_RELEASE_OPERATIONS.md) | 環境、Secrets、CI/CD、運用 |
 | [08_IMPLEMENTATION_BACKLOG](docs/08_IMPLEMENTATION_BACKLOG.md) | バックログ（旅行メディア版を追記） |

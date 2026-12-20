@@ -18,24 +18,13 @@
     <string>__PATH__</string>
   </dict>
   <key>StartCalendarInterval</key>
-  <array>
-    <dict>
-      <key>Hour</key>
-      <integer>10</integer>
-      <key>Minute</key>
-      <integer>0</integer>
-      <key>Weekday</key>
-      <integer>1</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>10</integer>
-      <key>Minute</key>
-      <integer>0</integer>
-      <key>Weekday</key>
-      <integer>4</integer>
-    </dict>
-  </array>
+  <!-- 毎日 10:00 JST に1本。以前は月・木のみだった（2026-12-20変更）。 -->
+  <dict>
+    <key>Hour</key>
+    <integer>10</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
   <!-- ボリュームが後からマウントされたときに追いかけて実行する（当日1回だけ） -->
   <key>WatchPaths</key>
   <array>

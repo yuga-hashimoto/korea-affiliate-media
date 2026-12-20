@@ -23,7 +23,8 @@ fi
 weekday=$(date +%w)
 case "$JOB" in
   social-auto) allowed="0 1 2 3 4 5 6" ;;
-  content-writer) allowed="1 4" ;;
+  # DSH Content Writer は毎日1本。以前は月・木のみだった（2026-12-20変更）。
+  content-writer) allowed="0 1 2 3 4 5 6" ;;
   *) allowed="0 1 2 3 4 5 6" ;;
 esac
 if [ "${FORCE:-0}" != "1" ] && ! echo " $allowed " | grep -q " $weekday "; then

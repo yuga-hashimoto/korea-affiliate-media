@@ -1,14 +1,15 @@
 # 自動化ランブック（旅行記事生成・X投稿）
 
-最終更新: 2026-11-06（旅行メディア版）
+最終更新: 2026-12-20（DSH 日次記事執筆に変更）
 
 ## 全体像
 ```
 content/topics.json（旅行テーマ）
-  └─ pnpm jobs:article-draft  → 検証 → content/generated/articles.json (review/published)
-        └─ pnpm jobs:social-draft → promotions/queue.json (needs_review)
-              └─ pnpm social:approve --id ... --actor ...   ← 人手ゲート
-                    └─ pnpm social:publish （SOCIAL_PUBLISH_ENABLED=true + Webhook）
+  └─ DSH Content Writer（毎日 10:00 JST・launchd）→ 調査 → content/generated/articles.json (review)
+        └─ 人がレビューして published 化 → デプロイ（手動）
+              └─ pnpm jobs:social-draft → promotions/queue.json (needs_review)
+                    └─ pnpm social:approve --id ... --actor ...   ← 人手ゲート
+                          └─ pnpm social:publish （SOCIAL_PUBLISH_ENABLED=true + Webhook）
 ```
 
 ## スイッチ（既定はすべてOFF）
@@ -20,8 +21,11 @@ content/topics.json（旅行テーマ）
 | `AFFILIATE_LINKS_ENABLED` | 将来の成果リンク配信（未実装） |
 
 ## 記事の生成
+日次の記事下書きは **DSH Content Writer** が担当する（下の「DSH Content Writer」参照）。
+`pnpm jobs:article-draft` はローカル検証用に残しているが、GitHub Actions の日次実行からは外した。
+
 ```bash
-# キー未設定ならモック（公開されません）
+# 旧: キー未設定ならモック（公開されません）。日次運用では使わない
 pnpm jobs:article-draft
 
 # 実LLM（OpenRouter）
@@ -29,13 +33,13 @@ OPENROUTER_API_KEY=... OPENROUTER_MODEL=... pnpm jobs:article-draft
 ```
 - 生成物: `content/generated/articles.json`（`review` は非公開）
 - 監査ログ: `var/ai/audit.jsonl`（Git管理外）
-- CI: `.github/workflows/content-bot.yml` が毎日06:00 JSTにPRを作成
+- モック生成の下書きは記事ではないため、コミットに含めない（`tests/unit/generated-records.test.ts` で検査）
 - トピックは `content/topics.json` に追加する（カテゴリは旅行カテゴリのみ）
 
 ## 記事の公開
-1. PRで本文・出典・数値・営業時間の表現を確認する。
+1. main の差分で本文・出典・数値・営業時間の表現を確認する。
 2. `state` を `published`、`article.status` を `published` にし、`reviewedAt`/`publishedAt` を設定。
-3. ビルドが通ることを確認してマージする。
+3. ビルドが通り、CI が成功することを確認してデプロイする（デプロイは手動）。
 
 ## X投稿
 ```bash
@@ -105,14 +109,15 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 
 ## コンテンツBot（GitHub Actions・毎日06:00 JST）
 
-`Content Bot (AI drafting)` が毎朝、記事とX投稿の下書きを生成し、`content/generated/` に
-`status: "review"` で保存して **main に直接コミット**する（2026-12-01変更）。
+`Content Bot (social & report)` が毎朝、X投稿の下書き・鮮度監査・日次レポートを実行する。
+**記事の下書き生成は 2026-12-20 にこのワークフローから外した**（DSH Content Writer へ移行）。
 
-- 以前は `create-pull-request` でPRを作っていたが、bot作成PRのCIが `action_required`（承認待ち）になり、
-  2026-11-11〜12-01 の下書きが1件も取り込まれなかった。直接コミットに変えて解消。
+- 旧 `Generate AI drafts` ステップは `OPENROUTER_API_KEY` 未設定時に `provider: "mock"` の
+  記事を生成し、main に11本マージしていた。モックは表示確認用の骨組みで記事ではないため停止した。
+- 旧ステップが生成していた記事は未公開の review 下書きのみだったため、公開ページへの影響はない。
 - 自動公開はしない（`CONTENT_AUTO_PUBLISH_ENABLED=false`）。公開は人がレビューして `published` に変える。
-- 手動実行: `gh workflow run "Content Bot (AI drafting)" --ref main`
-- 生成物が無い日は「新しい下書きがないためコミットをスキップ」して正常終了する。
+- 手動実行: `gh workflow run content-bot.yml --ref main`
+- このワークフローは main へコミットしない（`contents: read`）。記事下書きのコミットは DSH ジョブが行う。
 
 ## launchd（外部ボリュームのまま動かす）
 
@@ -120,16 +125,24 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 マウントされていないと、`WorkingDirectory` を持たないジョブは起動できず
 `EX_CONFIG(78)` で失敗する（2026-12-01に両ジョブで実測）。
 
-そこで **launchd → 内蔵ディスク上のスタブ → リポジトリ** の3段構えにした。
+そこで **launchd → 内蔵ディスク上のスタブ → DSH 同梱 Node → リポジトリ** の4段構えにした。
 
 ```
 launchd（plist は WorkingDirectory を持たない）
   └─ $HOME/Library/Application Support/sougakuhikaku/run.sh   ← 内蔵ディスク。ボリュームを最大10分待つ
-       └─ $REPO/scripts/launchd-run.sh <job>                  ← 当日1回だけ実行（マーカーで二重実行を防ぐ）
-            ├─ social-auto     … 09:00 毎日
-            └─ content-writer  … 月・木 10:00
+       └─ .../runner.js（DSH 同梱 Electron を ELECTRON_RUN_AS_NODE=1 で起動）
+            └─ $REPO/scripts/launchd-run.sh <job>              ← 当日1回だけ実行（マーカーで二重実行を防ぐ）
+                 ├─ social-auto     … 09:00 毎日（DRY_RUN=1）
+                 └─ content-writer  … 10:00 毎日（DSH headless）
 ```
 
+- **TCC 対策**: launchd 直下の `/bin/bash` は外部ボリューム上のスクリプトを
+  `Operation not permitted` で開けない（2026-12-20 実測）。DSH の Electron を親プロセスにすると
+  子プロセス（bash / git / pnpm）までアクセスできるため、stub は `runner.js` を DSH 同梱 Node で起動する。
+  スタブを直接 bash 実行する旧方式に戻すと、この環境では動かない。
+- `scripts/install-launchd.sh` が内蔵ディスクに `run.sh` と `runner.js` を生成する。
+- DSH のアプリパスは既定で `/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness`。
+  異なる場合は `DSH_APP_BIN=/path/to/... bash scripts/install-launchd.sh` で上書きできる。
 - plist の `WatchPaths` に `/Volumes/MOVESPEED` を入れてあるので、**後からマウントしても追いかけて実行**される。
 - 当日すでに実行済みなら `var/logs/.launchd-<job>-YYYY-MM-DD.done` で止める。失敗時はマーカーを作らず次回再試行。
 - ログ: `~/Library/Logs/sougakuhikaku/<job>.log`（内蔵ディスク。ボリューム未マウントでも残る）
@@ -147,6 +160,7 @@ FORCE=1 bash scripts/launchd-run.sh social-auto             # 本番相当（Buf
 
 - `FORCE=1` は「今日は実行済み」を無視する。`DRY_RUN=1` は Buffer への書き込みをせず予約枠の確認だけ。
 - 状態確認: `launchctl print gui/$(id -u)/com.sougakuhikaku.social-auto | grep -E 'state|runs|last exit'`
+- 記事側の状態確認: `launchctl print gui/$(id -u)/com.sougakuhikaku.dsh-content-writer | grep -E 'state|runs|last exit'`
 - 注意: X投稿の再開は本人承認のゲート。導入しても、承認するまで `DRY_RUN` で運用するか、ジョブを止めておく。
 - 注意: 外部AI（DSH `content-writer` プロファイル）は `ZAI_API_KEY` が必要。未設定だと exit 1 で止まる。
 
@@ -171,9 +185,9 @@ pnpm jobs:weekly-report   # 週次
 3. 誤った記事は `content/generated/articles.json` から削除して再ビルド。
 4. 原因・影響・再発防止を `docs/PROGRESS.md` に記録する。
 
-## DSH Content Writer（週2回・ブラウザ調査つき記事執筆）
+## DSH Content Writer（毎日・調査つき記事執筆）
 
-launchd が週2回（月・木 10:00 JST）で `scripts/dsh-content-writer.sh` を起動し、
+launchd が毎日 10:00 JST に `scripts/dsh-content-writer.sh` を起動し、
 DSH headless プロファイル `content-writer`（zai / glm-5.3-flash）が
 `scripts/content-writer-prompt.md` の手順で記事を1本生成して main にコミット・push する。
 
@@ -181,8 +195,10 @@ DSH headless プロファイル `content-writer`（zai / glm-5.3-flash）が
 - スケジュール: `~/Library/LaunchAgents/com.sougakuhikaku.dsh-content-writer.plist`
   - 停止: `launchctl bootout gui/501/com.sougakuhikaku.dsh-content-writer`
   - 開始: `launchctl bootstrap gui/501 ~/Library/LaunchAgents/com.sougakuhikaku.dsh-content-writer.plist`
-- トピック: `content/user-requests.md` のリクエストを最優先、なければ `content/topics.json` の `queued`
+- トピック: `content/user-requests.md` のリクエストを最優先、なければ `content/topics.json` の `queued`。
+  キューが5件未満なら、Search Console の機会クエリ・薄い記事・宿泊/体験/買い物の不足テーマから補充する。
 - 記事は `review` 状態で保存（自動公開なし）。公開は `docs/CONTENT_REVIEW_QUEUE.md` の人手ゲートで行う。
+- 1回の実行で1本。失敗時は終了コードを返し、当日の再実行マーカーを作らない（`scripts/dsh-content-writer.sh`）。
 - 画像: 既存 `public/images/` を優先し、追加する場合はライセンス確認済みのフリー素材のみ（出典は `docs/CREDITS.md`）。
 - ブラウザ調査に使ったタブはエージェントが終了時に閉じる。
 - 認証情報: `ZAI_API_KEY` は環境変数 → launchctl → `~/.dsh/.credentials.yaml` の refs の順に解決。Gitにはコミットしない。

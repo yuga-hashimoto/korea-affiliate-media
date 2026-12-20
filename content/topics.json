@@ -241,6 +241,291 @@
         "ソウル 雨"
       ],
       "status": "queued"
+    },
+    {
+      "id": "seongsu-dong-guide-2026",
+      "category": "seoul",
+      "titleHint": "聖水洞ガイド｜カフェとショップを巡る準備",
+      "summary": "ソウルの聖水洞でカフェ・ショップ・アクセスを楽しむための事前確認ポイントを整理する",
+      "checklist": [
+        "最寄り駅と出口",
+        "店舗の営業時間",
+        "予約の要否",
+        "混雑する時間帯"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "聖水洞",
+        "ソウル カフェ"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "yeonnam-dong-guide-2026",
+      "category": "cafe",
+      "titleHint": "延南洞ガイド｜カフェ巡りと街歩きの準備",
+      "summary": "ソウルの延南洞でカフェ巡りと街歩きを楽しむための事前確認ポイントを整理する",
+      "checklist": [
+        "最寄り駅と出口",
+        "カフェの営業時間",
+        "混雑する時間帯",
+        "徒歩での回り方"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "延南洞",
+        "ソウル カフェ"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "hannam-dong-guide-2026",
+      "category": "shopping",
+      "titleHint": "漢南洞ガイド｜ショップとカフェを楽しむ準備",
+      "summary": "ソウルの漢南洞でショップとカフェを巡るためのアクセスと事前確認ポイントを整理する",
+      "checklist": [
+        "最寄り駅と坂道",
+        "店舗の営業時間",
+        "支払い方法",
+        "混雑する時間帯"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "漢南洞",
+        "ソウル ショッピング"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "korea-souvenir-guide-2026",
+      "category": "shopping",
+      "titleHint": "韓国土産ガイド｜持ち帰りやすいお土産の選び方",
+      "summary": "韓国土産を持ち帰るときの食品制限・免税範囲・日持ち・包装の確認点を整理する",
+      "checklist": [
+        "食品の持ち込み制限",
+        "免税範囲",
+        "日持ち",
+        "包装と持ち運び"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea",
+        "ev-customs-jp",
+        "ev-customs-jp-menzei"
+      ],
+      "keywords": [
+        "韓国 お土産",
+        "韓国土産 おすすめ"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "jeju-souvenir-guide-2026",
+      "category": "jeju",
+      "titleHint": "済州島のお土産ガイド｜持ち帰りと免税の注意点",
+      "summary": "済州島でお土産を買うときの持ち帰り制限・免税・日持ちの確認点を整理する",
+      "checklist": [
+        "食品の持ち込み制限",
+        "免税範囲",
+        "日持ち",
+        "空港での購入"
+      ],
+      "evidenceIds": [
+        "ev-visit-jeju",
+        "ev-customs-jp"
+      ],
+      "keywords": [
+        "済州島 お土産"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "busan-souvenir-guide-2026",
+      "category": "busan",
+      "titleHint": "釜山のお土産ガイド｜市場と空港で買う前の確認",
+      "summary": "釜山でお土産を買うときの市場・空港の確認点と持ち帰り制限を整理する",
+      "checklist": [
+        "食品の持ち込み制限",
+        "免税範囲",
+        "市場の営業時間",
+        "空港での購入"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea-busan",
+        "ev-customs-jp"
+      ],
+      "keywords": [
+        "釜山 お土産"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "suwon-day-trip-2026",
+      "category": "seoul",
+      "titleHint": "水原日帰りガイド｜ソウルから鉄道で行く準備",
+      "summary": "ソウルから水原へ日帰りで行くための鉄道・アクセス・見どころの確認点を整理する",
+      "checklist": [
+        "列車の本数と所要時間",
+        "駅からのアクセス",
+        "営業時間",
+        "日帰りの時間配分"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea",
+        "ev-korail"
+      ],
+      "keywords": [
+        "水原 日帰り",
+        "水原 観光"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "nami-island-day-trip-2026",
+      "category": "seoul",
+      "titleHint": "ナミ島・春川日帰りガイド｜ツアーと鉄道の選び方",
+      "summary": "ソウルからナミ島・春川へ日帰りで行くための鉄道とツアーの選び方を整理する",
+      "checklist": [
+        "列車とバスの所要時間",
+        "入場料",
+        "営業時間",
+        "予約の要否"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea",
+        "ev-korail"
+      ],
+      "keywords": [
+        "ナミ島",
+        "春川 日帰り"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "gyeongju-day-trip-2026",
+      "category": "transport",
+      "titleHint": "慶州日帰りガイド｜ソウルからKTXで巡る準備",
+      "summary": "ソウルから慶州へKTXで日帰りするための列車・市内交通・見どころを整理する",
+      "checklist": [
+        "KTXの所要時間",
+        "駅からの市内交通",
+        "見どころの営業時間",
+        "日帰りの時間配分"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea",
+        "ev-korail"
+      ],
+      "keywords": [
+        "慶州 日帰り",
+        "KTX"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "seoul-breakfast-guide-2026",
+      "category": "food",
+      "titleHint": "ソウルの朝食ガイド｜早朝に開く店の探し方",
+      "summary": "ソウルで朝食をとるための早朝営業の店の探し方と確認点を整理する",
+      "checklist": [
+        "営業開始時間",
+        "定休日",
+        "注文方法",
+        "混雑する時間帯"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "ソウル 朝食",
+        "ソウル 朝ごはん"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "seoul-winter-guide-2026",
+      "category": "seoul",
+      "titleHint": "ソウルの冬ガイド｜12月〜2月の服装と準備",
+      "summary": "ソウルの冬（12月〜2月）に旅行するときの気温・服装・持ち物の確認点を整理する",
+      "checklist": [
+        "気温と体感",
+        "重ね着の考え方",
+        "持ち物",
+        "屋内での過ごし方"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea",
+        "ev-kma"
+      ],
+      "keywords": [
+        "ソウル 冬",
+        "ソウル 服装"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "jeju-hotel-area-guide-2026",
+      "category": "hotel",
+      "titleHint": "済州島のホテル選び｜エリアごとの特徴と確認点",
+      "summary": "済州島でホテルを選ぶときのエリアの違いと予約前の確認点を整理する",
+      "checklist": [
+        "エリアの特徴",
+        "空港からのアクセス",
+        "チェックイン時間",
+        "キャンセル条件"
+      ],
+      "evidenceIds": [
+        "ev-visit-jeju",
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "済州島 ホテル"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "seoul-hotel-family-guide-2026",
+      "category": "hotel",
+      "titleHint": "ソウルのホテル選び｜子連れ旅行で確認したい点",
+      "summary": "ソウルで子連れ旅行のホテルを選ぶときの部屋・立地・予約前の確認点を整理する",
+      "checklist": [
+        "部屋の広さとベッド",
+        "駅からのアクセス",
+        "チェックイン時間",
+        "キャンセル条件"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "ソウル ホテル 子連れ"
+      ],
+      "status": "queued"
+    },
+    {
+      "id": "seoul-han-river-guide-2026",
+      "category": "seoul",
+      "titleHint": "ソウル漢江ガイド｜公園と夜景を楽しむ準備",
+      "summary": "ソウルの漢江公園で散策と夜景を楽しむためのアクセスと確認点を整理する",
+      "checklist": [
+        "最寄り駅と出口",
+        "公園の利用時間",
+        "夜の服装",
+        "混雑する時間帯"
+      ],
+      "evidenceIds": [
+        "ev-visitkorea"
+      ],
+      "keywords": [
+        "ソウル 漢江",
+        "漢江 公園"
+      ],
+      "status": "queued"
     }
   ]
 }
