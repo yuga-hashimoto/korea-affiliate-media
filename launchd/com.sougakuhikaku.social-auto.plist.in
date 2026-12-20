@@ -28,10 +28,11 @@
     <key>Minute</key>
     <integer>0</integer>
   </dict>
-  <!-- ボリュームが後からマウントされたときに追いかけて実行する（当日1回だけ） -->
+  <!-- ボリュームが後からマウントされたときに追いかけて実行する（当日1回だけ）。
+       /Volumes/MOVESPEED 配下は監視しない（ログやビルド成果物の書き込みで
+       ジョブが何度も起動してしまうため）。マウント時の /Volumes の変更だけを見る。 -->
   <key>WatchPaths</key>
   <array>
-    <string>__VOLUME__</string>
     <string>/Volumes</string>
   </array>
   <key>ThrottleInterval</key>

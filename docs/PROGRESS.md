@@ -487,3 +487,6 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - 最終検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） /
   `pnpm build` / `pnpm e2e`（30件）成功。GitHub Actions の CI も `4066970` / `c242bd4` で成功。
 - 更新後の `Content Bot (social & report)` を手動実行（run `50605426447`）し、成功を確認。
+- `WatchPaths` を `/Volumes/MOVESPEED` から `/Volumes` だけに変更した。ジョブ自身のログや
+  ビルド成果物（リポジトリは外部ボリューム上）の書き込みで runs が6回まで増えていたため。
+  再導入後は runs=0、次回は 2026-12-21 10:00 の定時実行。

@@ -143,7 +143,9 @@ launchd（plist は WorkingDirectory を持たない）
 - `scripts/install-launchd.sh` が内蔵ディスクに `run.sh` と `runner.js` を生成する。
 - DSH のアプリパスは既定で `/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness`。
   異なる場合は `DSH_APP_BIN=/path/to/... bash scripts/install-launchd.sh` で上書きできる。
-- plist の `WatchPaths` に `/Volumes/MOVESPEED` を入れてあるので、**後からマウントしても追いかけて実行**される。
+- plist の `WatchPaths` は `/Volumes` だけを監視する（マウント時に追いかけるため）。
+  `/Volumes/MOVESPEED` 配下は監視しない。ジョブ自身のログやビルド成果物の書き込みで
+  何度も起動してしまうため（2026-12-20 実測で runs が増え続けた）。
 - 当日すでに実行済みなら `var/logs/.launchd-<job>-YYYY-MM-DD.done` で止める。失敗時はマーカーを作らず次回再試行。
 - ログ: `~/Library/Logs/sougakuhikaku/<job>.log`（内蔵ディスク。ボリューム未マウントでも残る）
 
