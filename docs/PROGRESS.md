@@ -469,3 +469,20 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - `content/topics.json` の `jeju-rainy-day-2026` を used に更新。実行ログは
   `var/logs/content-writer-2026-12-20.md`。
 - 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
+## 2026-12-20 — launchd 日次ジョブ導入と DSH 実行確認（AIエージェント）
+
+- `bash scripts/install-launchd.sh` で両ジョブを導入。DSH は毎日 10:00 JST
+  （次回 2026-12-21 10:00）、social-auto は `DRY_RUN=1` のまま。
+- launchd から手動 kickstart で DSH Content Writer を起動し、`jeju-rainy-day-2026` を生成して
+  main に push（`c242bd4`）。TCC 回避の DSH 同梱 Node 経由で、子の bash / git / pnpm も
+  外部ボリュームを操作できた。
+- 手動起動の1回目は起動直後に中断（launchd の last terminating signal は SIGTERM）、2回目の
+  実行で完了した。定時実行（10:00）の初回は 2026-12-21。再発時は
+  `~/Library/Logs/sougakuhikaku/dsh-content-writer.log` と `var/logs/dsh-content-writer-*.log` を確認する。
+- 生成レコードの `createdAt` / `updatedAt` を実行時刻（2026-12-20T09:00:41Z）に修正。
+  `scripts/content-writer-prompt.md` に、`next-env.d.ts` のビルド差分を戻す手順と、
+  重複トピックを `blocked` にする手順を追加（次回以降の毎日実行で作業ツリーを汚さないため）。
+- `content/topics.json`: `jeju-rainy-day-2026` を used に更新（queued は24件）。
+- 最終検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） /
+  `pnpm build` / `pnpm e2e`（30件）成功。GitHub Actions の CI も `4066970` / `c242bd4` で成功。
