@@ -23,6 +23,7 @@
 ### 1. トピック選定（1本だけ）
 - `content/user-requests.md` の未処理 `[ ]` を最優先（HTMLコメント内の例は対象外）。処理したら `[x]` にする。
 - なければ `content/topics.json` の `status: "queued"` から、`content/generated/articles.json` に同じ `topicId` がまだ無いものを先頭から1件選ぶ。
+  季節性のあるテーマは現在の季節に合うものを優先し、合わないものは後回しにして理由を実行ログに残す（status は変えない）。
 - キューが5件未満なら、執筆の前に queued トピックを3〜5件追加する。追加先は次のいずれか:
   - Search Console のクリック0・表示ありクエリ（`pnpm analytics:gsc -- --opportunities`）
   - 本文が薄い公開記事（`pnpm jobs:quality`）
@@ -65,6 +66,7 @@
 - `docs/PROGRESS.md` に1エントリ追記する。
 - `content/topics.json` で使ったトピックを `status: "used"` に更新する（ユーザーリクエストは `[x]`）。
 - 秘密情報・`.env*`・`var/` をコミットしない。`git status` で確認してから `git add` する。
+- JSON ファイルは既存のフォーマット（2スペースインデント・末尾改行）に合わせて保存する。
 - main にコミットして `git push origin HEAD:main` する。push が rejected なら `git pull --rebase origin main` して1回だけ再試行し、だめならコミットを残してログに理由を書く。
 
 ### 7. 後片付け

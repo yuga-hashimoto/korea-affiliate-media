@@ -486,3 +486,4 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - `content/topics.json`: `jeju-rainy-day-2026` を used に更新（queued は24件）。
 - 最終検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） /
   `pnpm build` / `pnpm e2e`（30件）成功。GitHub Actions の CI も `4066970` / `c242bd4` で成功。
+- 更新後の `Content Bot (social & report)` を手動実行（run `50605426447`）し、成功を確認。
