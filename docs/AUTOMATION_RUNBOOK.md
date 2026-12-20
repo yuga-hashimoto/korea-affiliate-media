@@ -129,11 +129,11 @@ SOCIAL_SCHEDULE_PER_RUN=5 pnpm social:schedule # まとめて枠を埋める
 
 ```
 launchd（plist は WorkingDirectory を持たない）
-  └─ $HOME/Library/Application Support/sougakuhikaku/run.sh   ← 内蔵ディスク。ボリュームを最大10分待つ
+  └─ $HOME/Library/Application Support/sougakuhikaku/run.sh   ← 内蔵ディスク。ボリュームを最大30分（DSH）/10分（social）待つ
        └─ .../runner.js（DSH 同梱 Electron を ELECTRON_RUN_AS_NODE=1 で起動）
             └─ $REPO/scripts/launchd-run.sh <job>              ← 当日1回だけ実行（マーカーで二重実行を防ぐ）
-                 ├─ social-auto     … 09:00 毎日（DRY_RUN=1）
-                 └─ content-writer  … 10:00 毎日（DSH headless）
+                 ├─ social-auto     … 09:00 毎日 + WatchPaths（DRY_RUN=1）
+                 └─ content-writer  … 10:00・20:00 毎日 + ログイン時（DSH headless）
 ```
 
 - **TCC 対策**: launchd 直下の `/bin/bash` は外部ボリューム上のスクリプトを
@@ -143,9 +143,13 @@ launchd（plist は WorkingDirectory を持たない）
 - `scripts/install-launchd.sh` が内蔵ディスクに `run.sh` と `runner.js` を生成する。
 - DSH のアプリパスは既定で `/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness`。
   異なる場合は `DSH_APP_BIN=/path/to/... bash scripts/install-launchd.sh` で上書きできる。
-- plist の `WatchPaths` は `/Volumes` だけを監視する（マウント時に追いかけるため）。
-  `/Volumes/MOVESPEED` 配下は監視しない。ジョブ自身のログやビルド成果物の書き込みで
-  何度も起動してしまうため（2026-12-20 実測で runs が増え続けた）。
+- **DSH ジョブは `WatchPaths` を使わない**。FSEvents は再帰的で、`/Volumes` を監視しても
+  ボリューム配下のファイル変更（ジョブ自身のログやビルド成果物）で何度も起動してしまう
+  （2026-12-20 実測: 10分間で runs が6回に増えた）。代わりに
+  `RunAtLoad`（ログイン時）と 10:00 / 20:00 の定時、そして stub の最大30分待機で取りこぼしに備える。
+  当日すでに成功していればマーカーで即終了する。
+- `social-auto` は従来の `WatchPaths`（`/Volumes`）を残している（`DRY_RUN=1`）。
+  こちらもマーカーで当日1回に制限される。
 - 当日すでに実行済みなら `var/logs/.launchd-<job>-YYYY-MM-DD.done` で止める。失敗時はマーカーを作らず次回再試行。
 - ログ: `~/Library/Logs/sougakuhikaku/<job>.log`（内蔵ディスク。ボリューム未マウントでも残る）
 

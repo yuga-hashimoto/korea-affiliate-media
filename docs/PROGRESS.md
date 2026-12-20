@@ -487,6 +487,7 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - 最終検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） /
   `pnpm build` / `pnpm e2e`（30件）成功。GitHub Actions の CI も `4066970` / `c242bd4` で成功。
 - 更新後の `Content Bot (social & report)` を手動実行（run `50605426447`）し、成功を確認。
-- `WatchPaths` を `/Volumes/MOVESPEED` から `/Volumes` だけに変更した。ジョブ自身のログや
-  ビルド成果物（リポジトリは外部ボリューム上）の書き込みで runs が6回まで増えていたため。
-  再導入後は runs=0、次回は 2026-12-21 10:00 の定時実行。
+- `WatchPaths` を `/Volumes` だけに絞っても、FSEvents が再帰的にボリューム配下の変更を拾い、
+  ジョブ自身のログやビルド成果物の書き込みで runs が増え続けた。DSH ジョブは `WatchPaths` を
+  やめ、`RunAtLoad` + 10:00 / 20:00 の定時 + stub の最大30分待機に変更した
+  （`social-auto` は `DRY_RUN=1` のまま従来の `WatchPaths`）。

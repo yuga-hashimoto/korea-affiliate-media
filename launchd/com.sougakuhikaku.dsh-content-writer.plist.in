@@ -16,26 +16,34 @@
   <dict>
     <key>PATH</key>
     <string>__PATH__</string>
+    <!-- 起動時にボリュームが未マウントなら最大30分待つ。届かなければ10:00/20:00の定時で再試行する。 -->
+    <key>WAIT_SECONDS</key>
+    <string>1800</string>
   </dict>
   <key>StartCalendarInterval</key>
-  <!-- 毎日 10:00 JST に1本。以前は月・木のみだった（2026-12-20変更）。 -->
-  <dict>
-    <key>Hour</key>
-    <integer>10</integer>
-    <key>Minute</key>
-    <integer>0</integer>
-  </dict>
-  <!-- ボリュームが後からマウントされたときに追いかけて実行する（当日1回だけ）。
-       /Volumes/MOVESPEED 配下は監視しない（ログやビルド成果物の書き込みで
-       ジョブが何度も起動してしまうため）。マウント時の /Volumes の変更だけを見る。 -->
-  <key>WatchPaths</key>
+  <!-- 毎日 10:00 JST に1本（以前は月・木）。20:00 は取りこぼし時の再試行。
+       当日すでに成功していれば var/logs のマーカーで即終了する。
+       WatchPaths は使わない: FSEvents がボリューム配下のファイル変更まで拾い、
+       ジョブ自身のログ・ビルド成果物で何度も起動してしまうため（2026-12-20 実測）。 -->
   <array>
-    <string>/Volumes</string>
+    <dict>
+      <key>Hour</key>
+      <integer>10</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>20</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
   </array>
   <key>ThrottleInterval</key>
   <integer>120</integer>
+  <!-- ログイン時にも当日分を実行（マーカーがあれば何もしない）。Macが10:00に起動していなかった場合の取りこぼし対策。 -->
   <key>RunAtLoad</key>
-  <false/>
+  <true/>
   <key>StandardOutPath</key>
   <string>__LOG__</string>
   <key>StandardErrorPath</key>
