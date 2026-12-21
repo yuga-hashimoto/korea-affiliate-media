@@ -1,5 +1,15 @@
 # 作業進捗と監査メモ
 
+## 2026-12-21 — Content Writer 日次実行（AIエージェント）
+
+  `seoul-winter-guide-2026`（ソウルの冬ガイド｜12月〜2月の服装と準備の確認点）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 季節性（12月）を考慮して queued から選択。証跡は既存 `ev-kma` / `ev-visitkorea` を使用し、
+  気象庁気候統計ページ（平年値の傾向のみ）を2026-12-21に確認。予報値・営業時間・料金は記載せず。
+- `content/topics.json`: seoul-winter-guide-2026 を used に更新。実行ログは
+  `var/logs/content-writer-2026-12-21.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
 ## 2026-11-06 — 計画策定
 - [x] GitHub Privateリポジトリ yuga-hashimoto/korea-affiliate-media を新規作成（直前の作業）。
 - [x] ユーザー要望に合わせ、初期対象から特定芸能グループを除外。
