@@ -1,5 +1,17 @@
 # 作業進捗と監査メモ
 
+## 2026-12-22 — Content Writer 日次実行（AIエージェント）
+
+- `seoul-solo-travel-2026`（ソウル一人旅の楽しみ方｜食事と移動のコツ）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 先頭の `busan-food-2026` は公開済み `busan-food-guide` と主題重複のためスキップ、
+  `seoul-autumn-2026` は季節不合で後回し、`korea-subway-tips-2026` は `seoul-subway-guide` 系と重複のためスキップ。
+- 証跡は既存 verified のみ（`ev-visitkorea` を2026-12-22に再確認、`ev-visitkorea-gwangjang` /
+  `ev-visitkorea-money` / `ev-seoulmetro`）。未確認の時間・料金は書かず、公式再確認を促す表現。
+- `content/topics.json`: seoul-solo-travel-2026 を used に更新。実行ログは
+  `var/logs/content-writer-2026-12-22.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
 ## 2026-12-21 — Content Writer 日次実行（AIエージェント）
 
   `seoul-winter-guide-2026`（ソウルの冬ガイド｜12月〜2月の服装と準備の確認点）を1本生成。
