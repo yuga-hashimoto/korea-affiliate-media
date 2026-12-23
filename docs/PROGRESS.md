@@ -1,5 +1,15 @@
 # 作業進捗と監査メモ
 
+## 2026-12-23 — Content Writer 日次実行（AIエージェント）
+
+- `seoul-han-river-guide-2026`（ソウルの漢江公園ガイド｜散策と夜景を楽しむための準備と確認点）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 証跡 `ev-hangang-park`（ソウル市未来漢江本部の漢江公園公式サイト hangang.seoul.go.kr、
+  11公園・施設区分・禁止行為案内の確認）を2026-12-23に追加。営業時間・料金・出口番号は記載せず公式確認を促す表現。
+- `content/topics.json`: seoul-han-river-guide-2026 を used に更新（キューは残り21件）。実行ログは
+  `var/logs/content-writer-2026-12-23.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
 ## 2026-12-22 — Content Writer 日次実行（AIエージェント）
 
 - `seoul-solo-travel-2026`（ソウル一人旅の楽しみ方｜食事と移動のコツ）を1本生成。
