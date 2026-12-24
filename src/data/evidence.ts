@@ -70,11 +70,12 @@ export const evidence: SourceEvidence[] = [
     "official_page",
     "韓国観光公社の公式観光情報。エリア・イベント・交通の確認に使用。",
   ),
-  official(
+  officialOn(
     "ev-visitkorea-busan",
     "https://japanese.visitkorea.or.kr/",
     "official_page",
-    "釜山の観光情報。公式ページで最新の営業・イベント情報を確認する。",
+    "韓国観光公社公式サイト（日本語版）のトップページ。釜山を含むエリアガイド・モデルコース・グルメ情報への導線を確認。営業時間・イベントは各公式ページで最新確認が必要（2026-12-24確認）。",
+    "2026-12-24T01:05:00.000Z",
   ),
   official(
     "ev-visit-jeju",
@@ -387,8 +388,8 @@ export const evidence: SourceEvidence[] = [
     "ev-visitkorea-chagalchi",
     "https://japanese.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=459&vcontsId=70134",
     "official_page",
-    "韓国観光公社公式（日本語）。チャガルチ市場（水産市場・活魚・刺身店）と南浦洞地下商店街など周辺の立地を確認（2026-11-17確認）。",
-    "2026-11-17T09:00:00.000Z",
+    "韓国観光公社公式（日本語）。チャガルチ市場（水産市場・活魚・刺身店）と南浦洞地下商店街など周辺の立地の案内URL。ページ本文はJavaScript描画のため、2026-12-24時点ではURL到達とタイトルのみ確認（2026-12-24確認）。",
+    "2026-12-24T01:05:00.000Z",
   ),
   officialOn(
     "ev-royal-changgyeonggung",

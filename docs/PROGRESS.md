@@ -523,3 +523,15 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
   ジョブ自身のログやビルド成果物の書き込みで runs が増え続けた。DSH ジョブは `WatchPaths` を
   やめ、`RunAtLoad` + 10:00 / 20:00 の定時 + stub の最大30分待機に変更した
   （`social-auto` は `DRY_RUN=1` のまま従来の `WatchPaths`）。
+
+## 2026-12-24 — Content Writer 日次実行（AIエージェント）
+
+- 先頭の queued トピック `busan-food-2026` は公開済み `busan-food-guide` と主題重複のため新規作成せず、
+  プロンプトの規則に従い**既存記事の改善**に切り替え（`seoul-autumn-2026` は季節不合で後回し）。
+- `busan-food-guide` を改善: 重複セクション統合（8→6セクション）、市場・食堂・屋台の3タイプ整理、
+  bullets・ヒーロー画像（jagalchi.jpg / CC0）・FAQ4件・内部リンク4件を追加。`published` は維持、
+  `updatedAt` を 2026-12-24T01:10Z に更新。
+- 証跡 `ev-visitkorea-busan` / `ev-visitkorea-chagalchi` を2026-12-24に再確認（checkedAt 更新）。
+  未確認の営業時間・料金は書かず公式確認を促す表現。
+- `content/topics.json`: busan-food-2026 を used に更新。実行ログは `var/logs/content-writer-2026-12-24.md`。
+- `docs/CONTENT_REVIEW_QUEUE.md` に改善内容を追記。
