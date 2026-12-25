@@ -1,5 +1,17 @@
 # 作業進捗と監査メモ
 
+## 2026-12-26 — Content Writer 日次実行（AIエージェント）
+
+- `seongsu-dong-guide-2026`（聖水洞ガイド｜カフェとショップ巡りの前に確認したいこと）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 既存公開記事との重複（budget / busan-hotel / payment / cosmetics 系の queued トピック）を回避して選定。
+- 聖水洞固有の一次情報ページが取得不能（visitkorea 400・seoulmetro はJS描画・検索はCAPTCHA）のため、
+  店舗名・営業時間は書かず「公式情報の確認方法」を整理する準備ガイドに。証跡は既存
+  `ev-seoulmetro` / `ev-visitkorea` / `ev-visitkorea-money` を使用（新規証跡なし）。
+- `content/topics.json`: seongsu-dong-guide-2026 を used に更新。実行ログは
+  `var/logs/content-writer-2026-12-26.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
 ## 2026-12-23 — Content Writer 日次実行（AIエージェント）
 
 - `seoul-han-river-guide-2026`（ソウルの漢江公園ガイド｜散策と夜景を楽しむための準備と確認点）を1本生成。
