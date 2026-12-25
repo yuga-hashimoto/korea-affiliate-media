@@ -535,3 +535,12 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
   未確認の営業時間・料金は書かず公式確認を促す表現。
 - `content/topics.json`: busan-food-2026 を used に更新。実行ログは `var/logs/content-writer-2026-12-24.md`。
 - `docs/CONTENT_REVIEW_QUEUE.md` に改善内容を追記。
+
+## 2026-12-25 — Content Writer 日次実行（AIエージェント）
+
+- ユーザーリクエストなし。`seoul-autumn-2026` は季節不合のため後回しとし、queued の `korea-subway-tips-2026` を採用。
+- 既存 published `seoul-subway-fares-2026`（運賃制度が主題）と重複しない「迷わないための事前準備」の切り口で
+  新規下書き `korea-subway-tips-2026` を `content/generated/articles.json` に追加（`review` 状態、公開なし）。
+- ソウル交通公社公式（運賃案内・乗車券案内・トップ）を 2026-12-25 に再確認し、
+  `ev-seoulmetro-fare` / `ev-seoulmetro-ticket` の checkedAt を更新。終電時刻は書かず公式時刻検索を案内。
+- 画像は既存 `seoul.jpg`（CC0）を使用。テスト: jobs:quality / lint / typecheck / test(129) / build 成功。
