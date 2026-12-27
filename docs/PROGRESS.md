@@ -1,5 +1,17 @@
 # 作業進捗と監査メモ
 
+## 2026-12-27 — Content Writer 日次実行（AIエージェント）
+
+- `seoul-rainy-day-2026`（ソウルの雨の日の過ごし方｜屋内中心への切り替えと準備）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 選定: 先頭の `seoul-autumn-2026` は冬季のため季節不一致で後回し。cosmetics / budget / busan-hotel / payment 系は
+  既存公開記事と主題重複のため見送り、重複のない `seoul-rainy-day-2026` を採用（いずれも status は queued 維持）。
+- 証跡 `ev-kma-jpn`（気象庁日本語ページ weather.go.kr/njpn）と `ev-visitkorea-jpn`（観光公社日本語版）を
+  2026-12-27 に新規追加（verified）。営業時間・料金は書かず、公式確認方法を整理する構成。
+- `content/topics.json`: seoul-rainy-day-2026 を used に更新。実行ログは
+  `var/logs/content-writer-2026-12-27.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test`（129件） / `pnpm build` 成功。
+
 ## 2026-12-26 — Content Writer 日次実行（AIエージェント）
 
 - `seongsu-dong-guide-2026`（聖水洞ガイド｜カフェとショップ巡りの前に確認したいこと）を1本生成。

@@ -113,6 +113,20 @@ export const evidence: SourceEvidence[] = [
     "official_page",
     "韓国気象庁。季節・気温・降水の確認に使用（旅行日の天気は直前に確認）。",
   ),
+  officialOn(
+    "ev-kma-jpn",
+    "https://www.weather.go.kr/njpn/index.do",
+    "official_page",
+    "韓国気象庁の日本語ページ。地域（市/区/郡）検索・現在の韓国の天気・短期予報・降水を含む天気アイコン一覧への到達を確認。日本語版メニューから短期予報（/njpn/forecast/short-term.do）へ移動できることも確認（2026-12-27確認）。",
+    "2026-12-27T01:01:00.000Z",
+  ),
+  officialOn(
+    "ev-visitkorea-jpn",
+    "https://japanese.visitkorea.or.kr/",
+    "official_page",
+    "韓国観光公社公式サイト（日本語版）のトップページ。エリアガイド・テーマ・旅行基本情報の各メニューとスポット検索への導線を確認。個別施設の営業時間・料金は各施設の公式ページで最新確認が必要（2026-12-27確認）。",
+    "2026-12-27T01:01:00.000Z",
+  ),
   official(
     "ev-oliveyoung",
     "https://global.oliveyoung.com/",
