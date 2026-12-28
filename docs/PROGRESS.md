@@ -568,3 +568,16 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - ソウル交通公社公式（運賃案内・乗車券案内・トップ）を 2026-12-25 に再確認し、
   `ev-seoulmetro-fare` / `ev-seoulmetro-ticket` の checkedAt を更新。終電時刻は書かず公式時刻検索を案内。
 - 画像は既存 `seoul.jpg`（CC0）を使用。テスト: jobs:quality / lint / typecheck / test(129) / build 成功。
+
+## 2026-12-28 — Content Writer 日次実行（AIエージェント）
+
+- ユーザーリクエストなし。queued 先頭の `seoul-autumn-2026` は季節不合（現在は冬）のため後回し、
+  次の `korea-cosmetics-basics-2026` を採用したが、公開済み `korea-cosmetics-shopping-guide` と主題が
+  完全重複のため、ルールに従い既存記事の改善に切り替え（新規レコードは作成せず）。
+- `src/content/shopping.ts`: korea-cosmetics-shopping-guide を8→6セクションに再構成し、比較表・bullets・
+  ヒーロー画像（myeongdong.jpg / CC0）・FAQ4件・related4件（oliveyoung-japan-shipping /
+  korea-customs-handcarry-2026 を追加）を整備。`published` は維持、`updatedAt` を 2026-12-28T01:01Z に更新。
+- 証跡 `ev-oliveyoung`（global.oliveyoung.com の日本語表示・カテゴリ構成）と `ev-customs-jp-menzei`
+  （免税範囲20万円/1品目1万円）を2026-12-28に再確認し checkedAt を更新。
+- `content/topics.json`: korea-cosmetics-basics-2026 を used に更新。
+- `docs/CONTENT_REVIEW_QUEUE.md` に改善内容を追記。実行ログは `var/logs/content-writer-2026-12-28.md`。

@@ -261,3 +261,16 @@
   - 本文に `korea-money-payment-guide` への誘導文を追加。
 - 出典: `ev-visitkorea-busan` / `ev-visitkorea-chagalchi` を2026-12-24に再確認（チャガルチのコンテンツページはJS描画のためURL到達とタイトル確認のみ）。未確認の営業時間・料金は記載せず、公式確認を促す表現に統一。
 - 公開状態は `published` のまま変更なし（本文改善のみ）。
+
+## 公開済み記事の改善（2026-12-28 Content Writer 日次実行）
+
+- 対象: `src/content/shopping.ts` の `korea-cosmetics-shopping-guide`（公開済み。queued の `korea-cosmetics-basics-2026` と主題が完全重複のため、新規作成ではなく既存記事の改善を実施）
+- 改善内容:
+  - 重複していたセクション（「試してから買う」≈「成分と肌質の確認」、「日本に持ち帰るとき」≈「持ち帰りの注意」、「免税店と路面店の違い」≈「免税手続きの流れ」）を統合し、8セクション→6セクションに再構成。
+  - 冒頭で「試したいものは店舗・定番品やまとめ買いは公式通販」の使い分けを最初の2文で提示。
+  - 「店舗と通販の使い分け」に比較表（5観点）と bullets を追加。
+  - ヒーロー画像 `/images/myeongdong.jpg`（SKTakek / CC0、`docs/CREDITS.md` 登録済み）を設定。
+  - FAQ を2件→4件に拡充（持ち帰りの免税上限、売り切れた場合の公式通販での買い直し）。
+  - `related` に `oliveyoung-japan-shipping` / `korea-customs-handcarry-2026` を追加（4件）。
+- 出典: `ev-oliveyoung`（日本語表示・カテゴリ・ランキング/セールページを確認）と `ev-customs-jp-menzei`（海外市価合計20万円・1品目1万円以下の原則免税を再確認）を2026-12-28に更新。未確認の送料・到着日数は書かず、公式確認を促す表現に統一。
+- 公開状態は `published` のまま変更なし（本文改善のみ）。`updatedAt` は 2026-12-28T01:01Z。

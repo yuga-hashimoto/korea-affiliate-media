@@ -127,11 +127,12 @@ export const evidence: SourceEvidence[] = [
     "韓国観光公社公式サイト（日本語版）のトップページ。エリアガイド・テーマ・旅行基本情報の各メニューとスポット検索への導線を確認。個別施設の営業時間・料金は各施設の公式ページで最新確認が必要（2026-12-27確認）。",
     "2026-12-27T01:01:00.000Z",
   ),
-  official(
+  officialOn(
     "ev-oliveyoung",
     "https://global.oliveyoung.com/",
     "official_page",
-    "OLIVE YOUNG Globalの公式サイト。取扱商品・配送条件の確認に使用。",
+    "OLIVE YOUNG Globalの公式サイト。日本語表示（/jp/）への対応、スキンケア・メイク・ヘアケア・フェイスパック・UVケアなどのカテゴリ構成、ランキング・セールページの存在を確認。送料・配送条件の詳細は購入前にサイトで確認が必要（2026-12-28確認）。",
+    "2026-12-28T01:01:00.000Z",
   ),
   official(
     "ev-customs-jp",
@@ -193,11 +194,12 @@ export const evidence: SourceEvidence[] = [
     "official_page",
     "ソウル交通公社公式（日本語）。交通カード・1回用カード・保証金を確認（2026-12-25確認）。",
   ),
-  officialAt(
+  officialOn(
     "ev-customs-jp-menzei",
     "https://www.customs.go.jp/kaigairyoko/menzei.htm",
     "public_regulation",
-    "財務省・税関公式。海外旅行者の免税範囲（酒・たばこ・香水・20万円）を確認（2026-11-10確認）。",
+    "財務省・税関公式。海外旅行者の免税範囲（携帯品と別送品の合算、海外市価の合計20万円まで原則免税、1品目ごとの海外市価合計1万円以下は原則免税、1個で20万円超は全額課税）を再確認（2026-12-28確認）。",
+    "2026-12-28T01:01:00.000Z",
   ),
   officialAt(
     "ev-customs-jp-taxcalc",
