@@ -1,5 +1,16 @@
 # 作業進捗と監査メモ
 
+## 2026-12-29 — Content Writer 日次実行（AIエージェント）
+
+- `jeju-food-guide-2026`（済州島の食事の楽しみ方｜市場と郷土料理を探すときの準備と確認点）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 選定: 先頭の budget / busan-hotel / payment 系 queued トピックは既存公開記事と主題重複のためスキップし、
+  重複のない `jeju-food-2026` を採用（スキップ分は status 維持）。
+- 証跡 `ev-visitjeju-jpn`（済州観光公社公式・日本語版 visitjeju.net/jp、HTTP 200 到達確認）を 2026-12-29 に追加（verified）。
+  店舗名・営業時間・料金は書かず、公式確認方法と場面別の準備項目を整理する構成。
+- `content/topics.json`: jeju-food-2026 を used に更新。実行ログは `var/logs/content-writer-2026-12-29.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm build`（結果はコミット前の実行ログ参照）。
+
 ## 2026-12-27 — Content Writer 日次実行（AIエージェント）
 
 - `seoul-rainy-day-2026`（ソウルの雨の日の過ごし方｜屋内中心への切り替えと準備）を1本生成。

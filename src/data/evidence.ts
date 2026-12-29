@@ -83,6 +83,13 @@ export const evidence: SourceEvidence[] = [
     "official_page",
     "済州観光公社の公式サイト。アクセス・観光地の確認に使用。",
   ),
+  officialOn(
+    "ev-visitjeju-jpn",
+    "https://www.visitjeju.net/jp",
+    "official_page",
+    "済州観光公社公式サイト（日本語版）のトップページへの到達を確認（HTTP 200、2026-12-29確認）。グルメ・観光地の探し方の出発点として使用。個別店舗の営業時間・料金は各店舗・施設の公式ページで最新確認が必要。",
+    "2026-12-29T01:00:00.000Z",
+  ),
   official(
     "ev-incheon-airport",
     "https://www.airport.kr/ap_jp/",
