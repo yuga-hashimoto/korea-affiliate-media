@@ -592,3 +592,22 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
   （免税範囲20万円/1品目1万円）を2026-12-28に再確認し checkedAt を更新。
 - `content/topics.json`: korea-cosmetics-basics-2026 を used に更新。
 - `docs/CONTENT_REVIEW_QUEUE.md` に改善内容を追記。実行ログは `var/logs/content-writer-2026-12-28.md`。
+
+## 2026-12-30 — Content Writer 日次実行（AIエージェント）
+
+- ユーザーリクエストなし。queued 先頭の `seoul-autumn-2026` は季節不合（現在は冬）のため後回し、
+  次の `korea-travel-budget-2026` を採用したが、公開済み `korea-travel-budget-howto` /
+  `korea-travel-budget-guide`（retired）と主題重複のため、ルールに従い既存記事の改善に切り替え
+  （新規レコードは作成せず）。
+- `src/content/review-articles.ts`: korea-travel-budget-howto に「航空券は表示総額で比較する」
+  セクションを追加（金額は書かず、総額比較・LCC手荷物料金の観点のみ）。「固定費の合計例」に
+  画像（incheonairport.jpg / CC0）を設定し、ヒーロー画像（hero-seoul.jpg / CC0）と imageAlt を追加。
+  `related` の自記事自己参照（`korea-travel-budget-howto`）を `korea-money-payment-guide` に置換し
+  `korea-packing-checklist-2026` を追加（5件）。`published` は維持、`updatedAt` を 2026-12-30T01:05Z に更新。
+- 証跡 `ev-arex-express`（直通13,000ウォン・T1 43分など）と `ev-arex-normal-fare`（T1 4,750 / T2 5,350ウォン、
+  1回用+100ウォン・保証金500ウォン）、`ev-customs-jp-menzei`（免税20万円/1品目1万円）を2026-12-30に
+  再確認し checkedAt を更新。`ev-royal-palaces` はJS描画のためURL到達確認のみ（料金は2026-11-17確認値のまま）。
+- `content/topics.json`: korea-travel-budget-2026 を used に更新。
+- テスト: jobs:quality / lint / typecheck / test（20件129テスト）/ build すべて成功。build 由来の
+  next-env.d.ts 差分は checkout で戻しコミットせず。
+- 実行ログは `var/logs/content-writer-2026-12-30.md`。

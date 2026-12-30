@@ -274,3 +274,15 @@
   - `related` に `oliveyoung-japan-shipping` / `korea-customs-handcarry-2026` を追加（4件）。
 - 出典: `ev-oliveyoung`（日本語表示・カテゴリ・ランキング/セールページを確認）と `ev-customs-jp-menzei`（海外市価合計20万円・1品目1万円以下の原則免税を再確認）を2026-12-28に更新。未確認の送料・到着日数は書かず、公式確認を促す表現に統一。
 - 公開状態は `published` のまま変更なし（本文改善のみ）。`updatedAt` は 2026-12-28T01:01Z。
+
+## 公開済み記事の改善（2026-12-30 Content Writer 日次実行）
+
+- 対象: `src/content/review-articles.ts` の `korea-travel-budget-howto`（公開済み。queued の `korea-travel-budget-2026` と主題重複のため、新規作成ではなく既存記事の改善を実施）
+- 改善内容:
+  - トピックのチェックリストで未カバーだった「航空券」について、「航空券は表示総額で比較する」セクションを追加。料金の具体値は書かず、税・サーチャージの総額確認と LCC の手荷物追加料金を含めた比較の視点のみ記載。
+  - 「固定費の合計例（ソウル1泊2日）」に画像 `/images/incheonairport.jpg`（Choikwangmo25 / CC0）を追加。
+  - ヒーロー画像 `/images/hero-seoul.jpg`（USAGI_POST / CC0、`docs/CREDITS.md` 登録済み）と `imageAlt` を設定。
+  - `related` の誤り（自記事 slug `korea-travel-budget-howto` への自己参照）を修正し、`korea-money-payment-guide` に置換。`korea-packing-checklist-2026` を追加し5件に。
+  - 固定費の表キャプション・FAQ・注意点の確認日を更新（AREX運賃は2026-12-30再確認、入場料は2026-11-17確認値）。
+- 出典: `ev-arex-express` / `ev-arex-normal-fare` / `ev-customs-jp-menzei` を2026-12-30に再確認し `checkedAt` を更新。`ev-royal-palaces` はJS描画のためURL到達確認のみで、料金は2026-11-17確認値のまま維持。
+- 公開状態は `published` のまま変更なし（本文改善のみ）。`updatedAt` は 2026-12-30T01:05Z。

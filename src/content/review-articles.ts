@@ -1317,7 +1317,7 @@ export const reviewArticles: Article[] = [
     aiGenerated: true,
     reviewedAt: "2026-11-17T14:30:00.000Z",
     publishedAt: "2026-11-17T14:30:00.000Z",
-    updatedAt: "2026-11-17T14:00:00.000Z",
+    updatedAt: "2026-12-30T01:05:00.000Z",
     evidenceIds: [
       "ev-arex-express",
       "ev-arex-normal-fare",
@@ -1360,7 +1360,7 @@ export const reviewArticles: Article[] = [
           "為替レートは日々変わるため、ウォン建ての固定費はウォンのまま合計し、必要になった時点で円に換算すると、二重計算を避けられます。",
         ],
         table: {
-          caption: "ソウル1泊2日の固定費（2026年11月17日確認の料金）",
+          caption: "ソウル1泊2日の固定費（AREX運賃は2026年12月30日、入場料は2026年11月17日確認）",
           head: ["項目", "料金", "備考"],
           rows: [
             ["AREX直通（往復）", "26,000ウォン", "13,000×2"],
@@ -1371,6 +1371,19 @@ export const reviewArticles: Article[] = [
             ["合計（一般利用）", "41,500ウォン", "交通＋入場料"],
           ],
         },
+        image: {
+          src: "/images/incheonairport.jpg",
+          alt: "仁川国際空港",
+          credit: "Choikwangmo25 / CC0（Wikimedia Commons）",
+        },
+      },
+      {
+        heading: "航空券は表示総額で比較する",
+        paragraphs: [
+          "航空券は、旅行費用の中で時期によって最も大きく動く項目です。往復合計ではなく「支払総額」で比較するのが基本で、表示額に税・燃油サーチャージ・空港使用料が含まれるかを確定画面で確認してください。",
+          "LCC（格安航空会社）は運賃が安い代わりに、預け手荷物の追加料金・座席指定・変更手数料の条件が異なります。スーツケースを預ける予定があるなら、手荷物料金を含めた合計で比較しないと、結果的に高くなることがあります。",
+          "航空券の料金は在庫・為替・販売期間で日々変わるため、この記事では具体的な金額を示しません。予約の各段階で表示される総額を、自分の条件（出発日・泊数・手荷物）で記録して比較してください。",
+        ],
       },
       {
         heading: "変動費1：宿泊費",
@@ -1415,7 +1428,7 @@ export const reviewArticles: Article[] = [
       {
         heading: "注意点",
         paragraphs: [
-          "料金・運賃・免税の条件は変更されることがあります。この記事は2026年11月17日に各公式サイトで確認した内容で、最新の情報は公式サイトが優先です。",
+          "料金・運賃・免税の条件は変更されることがあります。AREXの運賃は2026年12月30日に公式サイトで再確認し、入場料・免税範囲は2026年11月17日（免税は2026年12月30日再確認）の確認内容です。最新の情報は公式サイトが優先です。",
           "宿泊費・食費・買い物代は、この記事では相場を示していません。自分の上限を決めて、予約サイトやメニューで実額を確認してください。",
         ],
       },
@@ -1424,7 +1437,7 @@ export const reviewArticles: Article[] = [
       {
         question: "ソウル1泊2日の固定費はいくらですか？",
         answer:
-          "AREX直通往復・景福宮・Nソウルタワーで58,000ウォン、一般列車往復なら41,500ウォンです（2026年11月17日確認）。市内交通・食費・宿泊費は別です。",
+          "AREX直通往復・景福宮・Nソウルタワーで58,000ウォン、一般列車往復なら41,500ウォンです（AREX運賃は2026年12月30日、入場料は2026年11月17日確認）。市内交通・食費・宿泊費は別です。",
       },
       {
         question: "宿泊費の目安は？",
@@ -1443,14 +1456,20 @@ export const reviewArticles: Article[] = [
       },
     ],
     related: [
-      "korea-travel-budget-howto",
+      "korea-money-payment-guide",
       "korea-travel-checklist",
       "seoul-1night-2days-plan",
       "korea-duty-free-howto",
+      "korea-packing-checklist-2026",
     ],
     tags: ["韓国旅行", "予算", "費用", "免税", "旅行準備"],
     hubPath: "/korea/travel/prepare",
-    imageAlt: null,
+    imageAlt: "漢江とソウルの街並み",
+    heroImage: {
+      src: "/images/hero-seoul.jpg",
+      alt: "漢江とソウルの街並み",
+      credit: "USAGI_POST / CC0（Wikimedia Commons・Pixabay）",
+    },
   },
   {
     slug: "korea-rental-car-guide",
