@@ -611,3 +611,19 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - テスト: jobs:quality / lint / typecheck / test（20件129テスト）/ build すべて成功。build 由来の
   next-env.d.ts 差分は checkout で戻しコミットせず。
 - 実行ログは `var/logs/content-writer-2026-12-30.md`。
+
+## 2026-12-31 — Content Writer 日次実行（AIエージェント）
+
+- ユーザーリクエストなし。queued 先頭の `seoul-autumn-2026` は季節不合（現在は冬）のため後回し。
+  `busan-hotel-area-2026`（既存 `busan-hotel-area-guide` と重複）、`korea-payment-2026`（既存
+  `korea-money-payment-guide` と重複）を除外し、次の `yeonnam-dong-guide-2026` を新規トピックとして採用。
+- 新規記事レコードを `content/generated/articles.json` に1件追加（state: review / slug
+  `yeonnam-dong-guide-2026` / model: glm-5.3-flash）。個別店舗名・営業時間・料金は書かず、
+  公式確認導線（観光公社・ソウル交通公社）とカフェ巡りの準備手順を整理。7セクション / FAQ4件 /
+  related4件（hongdae-guide / seoul-area-guide / korea-money-payment-guide /
+  korea-packing-checklist-2026）/ ヒーロー画像 seoul.jpg（CC0）。
+- 証跡 `ev-visitkorea-20261231`（japanese.visitkorea.or.kr、HTTP 200）と
+  `ev-seoulmetro-20261231`（seoulmetro.co.kr/jp、HTTP 200）を 2026-12-31 確認で追加。
+- `content/topics.json`: yeonnam-dong-guide-2026 を used に更新。
+- アフィリエイトリンクは提携承認前のため設置せず。記事は review 状態で公開判断は人のレビュー後。
+- 実行ログは `var/logs/content-writer-2026-12-31.md`。
