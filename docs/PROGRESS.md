@@ -627,3 +627,20 @@ AIエージェントは日時/タスクID/変更ファイル/テスト/ブロッ
 - `content/topics.json`: yeonnam-dong-guide-2026 を used に更新。
 - アフィリエイトリンクは提携承認前のため設置せず。記事は review 状態で公開判断は人のレビュー後。
 - 実行ログは `var/logs/content-writer-2026-12-31.md`。
+
+## 2027-01-01 — Content Writer 日次実行（AIエージェント）
+
+- ユーザーリクエストなし。`seoul-autumn-2026` は季節不合（冬）で後回し、`busan-hotel-area-2026`
+  （既存 `busan-hotel-area-guide` と重複）、`korea-payment-2026`（既存 `korea-money-payment-guide`
+  と重複）を除外し、`hannam-dong-guide-2026`（漢南洞ガイド）を採用。
+- 新規記事レコードを `content/generated/articles.json` に1件追加（records: 10 → 11 / state: review /
+  slug `hannam-dong-guide-2026` / model: glm-5.3-flash）。個別店舗名・営業時間は書かず、公式確認導線
+  （VISITKOREA・ソウル交通公社）と支払い準備・出発前チェックリストを整理。5セクション / FAQ3件 /
+  related4件（seoul-area-guide / korea-money-payment-guide / seoul-food-guide /
+  seoul-hotel-area-guide）/ 画像 seoul.jpg・myeongdong.jpg（既存・CC0）。
+- 証跡 `ev-visitkorea-20270101` と `ev-seoulmetro-20270101` を 2027-01-01 確認で追加
+  （いずれもトップページ到達・HTTP 200。駅・出口の詳細は未確認のため本文に断定なし）。
+- `content/topics.json`: hannam-dong-guide-2026 を used に更新。
+- アフィリエイトリンクは設置せず。記事は review 状態で公開判断は人のレビュー後。
+- テスト: jobs:quality / lint / typecheck / test（20件129テスト）/ build すべて成功。
+  build 由来の next-env.d.ts 差分は checkout で戻しコミットせず。
