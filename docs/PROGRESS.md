@@ -1,5 +1,16 @@
 # 作業進捗と監査メモ
 
+## 2027-01-02 — Content Writer 日次実行（AIエージェント）
+
+- `korea-souvenir-guide-2026`（韓国土産ガイド｜持ち帰りやすいお土産の選び方）を1本生成。
+  `review` 状態で `content/generated/articles.json` に追加（provider: ai-agent / model: glm-5.3-flash、公開なし）。
+- 選定: `seoul-autumn-2026` は冬のため後回し、`busan-hotel-area-2026` は公開記事 `busan-hotel-area-guide`、
+  `korea-payment-2026` は `korea-money-payment-guide` と主題重複のため見送り、重複のない本トピックを採用。
+- 証跡 `ev-customs-jp-menzei-20270102`（財務省・税関「海外旅行者の免税範囲」、2027-01-02に再確認）を新規追加（verified）。
+  免税枠・酒3本・香水2オンスは公式確認値のみ記載。持ち帰り制限は断定せず公式確認の導線に限定。
+- `content/topics.json`: korea-souvenir-guide-2026 を used に更新。実行ログは `var/logs/content-writer-2027-01-02.md`。
+- 検証: `pnpm jobs:quality` / `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm build`（結果は実行ログ参照）。
+
 ## 2026-12-29 — Content Writer 日次実行（AIエージェント）
 
 - `jeju-food-guide-2026`（済州島の食事の楽しみ方｜市場と郷土料理を探すときの準備と確認点）を1本生成。
